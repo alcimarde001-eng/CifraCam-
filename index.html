@@ -88,8 +88,61 @@ textarea.field{resize:vertical;min-height:5rem}
 
 .stage{position:relative;background:#000;border-radius:1rem;overflow:hidden}
 .stage video{display:block;width:100%;max-height:62vh;background:#000}
-.over{position:absolute;left:.6rem;top:.6rem;padding:.05rem .75rem .15rem;border-radius:.8rem;background:rgba(10,11,22,.82);color:var(--chord);font:800 clamp(2.2rem,13vw,4.2rem)/1.1 var(--font-display);pointer-events:none}
+.over{position:absolute;left:.5rem;bottom:3rem;width:min(36%,9.5rem);padding:.3rem;border-radius:.6rem;background:rgba(255,255,255,.84);color:#111;pointer-events:none;display:flex;flex-direction:column;gap:.15rem}
 .over:empty{display:none}
+.ovn{font:800 clamp(1.1rem,6vw,1.5rem)/1.15 var(--font-display);text-align:center;border:2px solid #222;border-radius:.4rem;background:#fff;color:#111;padding:.05rem .3rem}
+.over .dg-l{stroke:#444}.over .dg-nut,.over .dg-t{fill:#111}.over .dg-o{stroke:#111}.over .dg-d{fill:#111}.over .dg-n{fill:#fff}
+.row.slim>.btn{min-height:2.6rem;padding:.3rem .5rem;font-size:.9rem;flex:1 1 4rem}
+.ptabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.2rem,1fr));gap:.45rem}
+.ptab{min-height:3.4rem;border-radius:.85rem;border:var(--bw) solid var(--line);background:var(--surface-2);color:var(--fg);font:700 .85rem/1.1 var(--font-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;padding:.35rem .2rem;cursor:pointer}
+.ptab[aria-expanded="true"]{background:var(--chord);color:var(--on-chord);border-color:var(--chord)}
+.panel{display:flex;flex-direction:column;gap:.5rem;scroll-margin-top:4.5rem}
+.panel[hidden]{display:none}
+.ffbar{display:flex;flex-direction:column;gap:.5rem}
+.ffbar .ptab{min-height:2.7rem;flex-direction:row;gap:.5rem;font-size:.95rem}
+.reels{position:fixed;left:0;right:0;z-index:12;overflow-y:scroll;scroll-snap-type:y mandatory;overscroll-behavior:contain;background:#000}
+.rl{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
+.rl video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.rltap{position:absolute;inset:0;background:transparent;border:0;padding:0;cursor:pointer}
+.rl .over{left:.6rem;bottom:9.5rem;top:auto;width:min(34%,9rem)}
+.rlinfo{position:absolute;left:0;right:4.6rem;bottom:0;padding:2.5rem .9rem .9rem;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;pointer-events:none;display:flex;flex-direction:column;gap:.2rem}
+.rlinfo b{font:800 1.05rem/1.2 var(--font-display)}.rlinfo span{font-size:.9rem;opacity:.92;overflow-wrap:anywhere}
+.rlinfo .rld{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.rlact{position:absolute;right:.5rem;bottom:1rem;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.rlb{width:3.4rem;min-height:3.4rem;border-radius:1.7rem;border:0;background:rgba(20,22,36,.62);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.1rem;font:700 .75rem/1 var(--font-body);cursor:pointer;padding:.3rem 0}
+.rlb[aria-pressed="true"]{color:#ff4d6d}
+.rlb .av{border:2px solid #fff}
+.rlx{position:absolute;left:.6rem;top:.6rem;z-index:3;min-height:2.6rem;padding:.2rem .9rem;border-radius:1.3rem;border:0;background:rgba(20,22,36,.7);color:#fff;font:700 .9rem var(--font-body);cursor:pointer}
+.rlhint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:5rem;height:5rem;border-radius:50%;background:rgba(0,0,0,.5);display:none;place-items:center;color:#fff;pointer-events:none}
+.rl.paused .rlhint{display:grid}
+.rl.paused .ic-pause,.rl:not(.paused) .ic-play{display:none}
+.tabs button.plus{background:transparent!important;border-color:transparent!important}
+.tabs button.plus span{display:grid;place-items:center;width:3.6rem;height:2.7rem;border-radius:.95rem;background:var(--chord);color:var(--on-chord)}
+.tabs button.plus[aria-current="page"] span{outline:3px solid var(--focus);outline-offset:2px}
+.cam{position:fixed;left:0;right:0;z-index:12;background:#000;overflow:hidden}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camtop{position:absolute;top:.6rem;left:.6rem;right:.6rem;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.camtime{background:#d92d20;color:#fff;border-radius:1rem;padding:.2rem .7rem;font:800 .95rem var(--font-body)}
+.camold{min-height:2.6rem;padding:.2rem .9rem;border-radius:1.3rem;border:0;background:rgba(20,22,36,.7);color:#fff;font:700 .85rem var(--font-body);cursor:pointer;margin-left:auto}
+.camhint{position:absolute;left:1rem;right:1rem;bottom:7.8rem;text-align:center;color:#fff;font:600 .85rem/1.3 var(--font-body);text-shadow:0 1px 3px #000;pointer-events:none}
+.camctl{position:absolute;left:0;right:0;bottom:0;padding:1rem 1.4rem 1.2rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.65))}
+.cambtn{position:relative;width:4.2rem;min-height:4.2rem;border-radius:50%;background:rgba(20,22,36,.65);border:0;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;font:700 .7rem/1 var(--font-body);cursor:pointer;padding:0}
+.camctl>.cambtn:first-child{justify-self:start}.camctl>.cambtn.pick{justify-self:end}
+.camrec{width:5.2rem;height:5.2rem;border-radius:50%;border:.3rem solid #fff;background:transparent;padding:0;display:grid;place-items:center;cursor:pointer}
+.camrec i{display:block;width:3.7rem;height:3.7rem;border-radius:50%;background:#e5322d;transition:all .15s}
+.camrec.on i{width:2rem;height:2rem;border-radius:.4rem}
+.cam.recording .cambtn{opacity:.35;pointer-events:none}
+.cutv{width:100%;max-height:38vh;background:#000;border-radius:.8rem}
+.cutlist{display:flex;flex-direction:column;gap:.45rem}
+.cutrow{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;padding:.55rem;border:var(--bw) solid var(--line);border-radius:.8rem;background:var(--surface-2);cursor:pointer}
+.cutrow.sel{border-color:var(--chord);box-shadow:0 0 0 2px var(--chord) inset}
+.cutrow b{min-width:1.4rem}.cutrow span{flex:1 1 8rem;min-width:0;overflow-wrap:anywhere}
+.cutrow .btn{min-height:2.4rem;padding:.2rem .6rem;font-size:.85rem;flex:0 0 auto}
+.cutprog .bar{height:.7rem;background:var(--surface-2);border-radius:.35rem;overflow:hidden;margin-bottom:.4rem}
+.cutprog .bar i{display:block;height:100%;width:0;background:var(--chord)}
+.camsay{position:absolute;left:1rem;right:1rem;top:22%;z-index:2;color:#fff;background:rgba(20,22,36,.82);border-radius:1rem;padding:1rem;text-align:center;line-height:1.45;font:600 .95rem/1.45 var(--font-body)}
+.camrec.pick{position:relative;overflow:hidden}
+.desc{margin:.4rem 0 0;color:var(--fg);overflow-wrap:anywhere;white-space:pre-line}
 .nowgrid{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:1rem;align-items:center}
 .nowgrid.nodg{grid-template-columns:1fr}
 .big{font:800 3.4rem/1.05 var(--font-display);color:var(--chord)}
@@ -146,6 +199,8 @@ textarea.field{resize:vertical;min-height:5rem}
 .chk{display:flex;gap:.5rem;align-items:center;min-height:2.75rem}
 .chk input{width:1.4rem;height:1.4rem;flex:none}
 .post.ad{text-decoration:none}
+#demobar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 3.6rem);z-index:19;background:#b45309;color:#fff;padding:.5rem .8rem;font-size:.85rem;line-height:1.35;border-radius:.5rem;margin-block:.4rem}
+#demobar button{margin-top:.3rem;display:block;min-height:2.4rem;padding:.2rem .8rem;border-radius:.5rem;border:1px solid #fff;background:transparent;color:#fff;font:inherit;font-weight:700}
 .post.ad img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:.6rem;background:var(--surface-2);display:block}
 .adph{width:100%;aspect-ratio:3/4;border-radius:.6rem;background:var(--surface-2);display:grid;place-items:center;font:800 2.4rem var(--font-display);color:var(--chord)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -158,7 +213,7 @@ textarea.field{resize:vertical;min-height:5rem}
 <main id="main" tabindex="-1"><p class="muted">Carregando…</p></main>
 <nav class="tabs" aria-label="Seções do app">
   <button type="button" data-view="feed" aria-current="page"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="6.500" rx="2"/><rect x="3.5" y="13.500" width="17" height="6.500" rx="2"/></svg>Vídeos</button>
-  <button type="button" data-view="new" aria-current="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/></svg>Gravar</button>
+  <button type="button" class="plus" data-view="new" aria-current="false" aria-label="Gravar ou escolher vídeo"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button>
   <button type="button" data-view="settings" aria-current="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.200" fill="var(--bg)"/><circle cx="15" cy="12" r="2.200" fill="var(--bg)"/><circle cx="8" cy="17" r="2.200" fill="var(--bg)"/></svg>Ajustes</button>
 </nav>
 <div id="toast" class="toast" role="status" hidden></div>
@@ -548,6 +603,7 @@ function instrOptions(sel){return Object.keys(INSTR).map(function(k){return '<op
 function leaveDetail(){
   var c=cur;if(!c)return;
   cancelAnimationFrame(c.raf);clearInterval(c.liveT);
+  if(c.cut){Object.keys(c.cut.srcs).forEach(function(k){if(k!=='m'){try{URL.revokeObjectURL(c.cut.srcs[k].url);}catch(e){}}});}
   if(c.unsubC){try{c.unsubC();}catch(e){}}
   try{if(c.ctx)c.ctx.close();}catch(e){}
   try{if(vid)vid.pause();}catch(e){}
@@ -556,7 +612,7 @@ function leaveDetail(){
 }
 function setTab(v){document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-current',b.dataset.view===v?'page':'false');});}
 function go(view,keepFocus){
-  leaveDetail();if(S.view==='profile'||S.view==='people')pvCleanup();S.view=view;setTab(view);
+  reelsStop();camStop();leaveDetail();if(S.view==='profile'||S.view==='people')pvCleanup();S.view=view;setTab(view);
   ({feed:renderFeed,'new':renderNew,settings:renderSettings,profile:renderProfile,people:renderPeople})[view]();
   window.scrollTo(0,0);if(!keepFocus){try{main.focus({preventScroll:true});}catch(e){}}
 }
@@ -583,20 +639,316 @@ function renderFeed(){
     main.innerHTML='<section class="empty"><img class="biglogo" src="'+LOGO_FULL+'" alt="CifraCam: Veja, toque, aprenda"><h1 class="h1">Nenhum vídeo por aqui ainda</h1><p>Grave você tocando uma música. O CifraCam escuta o áudio e mostra as cifras junto com o vídeo. Depois é só curtir e comentar.</p><button type="button" class="btn primary big" data-go="new">Gravar meu primeiro vídeo</button></section>'+pplBtn()+top+(ads.length?'<div class="list">'+adCard(ads[0])+'</div>':'')+warn;
     return;
   }
+  if(ff().view==='rolagem'&&feedFiltered(posts).length){renderReels(feedFiltered(posts));return;}
+  reelsStop();
+  main.innerHTML='<h1 class="h1">Vídeos</h1>'+pplBtn()+top+feedControls()+'<div id="flist">'+feedListHTML(posts)+'</div>'+warn;
+}
+function ff(){return S.ff||(S.ff={tab:'todos',inst:'',q:'',view:'lista'});}
+function nrm(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+function feedControls(){
+  var f=ff(),tabs='';
+  if(CC.on&&CC.user)tabs='<div class="ptabs" role="group" aria-label="Quais vídeos mostrar">'+[['todos','Todos'],['seguindo','Seguindo']].map(function(x){return '<button type="button" class="ptab" data-act="fftab" data-v="'+x[0]+'" aria-expanded="'+(f.tab===x[0])+'"><span>'+x[1]+'</span></button>';}).join('')+'</div>';
+  else f.tab='todos';
+  var opts='<option value="">Todos os instrumentos</option>'+Object.keys(INSTR).map(function(k){return '<option value="'+k+'"'+(f.inst===k?' selected':'')+'>'+INSTR[k]+'</option>';}).join('');
+  return '<div class="ffbar"><button type="button" class="btn primary" data-act="reelson">▶ Ver em rolagem</button>'+tabs+'<select id="ffInst" class="field" aria-label="Filtrar por instrumento">'+opts+'</select><input id="ffQ" class="field" type="search" placeholder="Buscar música ou autor" aria-label="Buscar música ou autor" value="'+esc(f.q)+'"></div>';
+}
+function feedFiltered(posts){
+  var f=ff(),q=nrm(f.q).trim();
+  return posts.filter(function(p){
+    if(f.tab==='seguindo'&&!(p.cloud&&CC.myFollowing&&CC.myFollowing[p.authorUid]))return false;
+    if(f.inst&&p.instrument!==f.inst)return false;
+    if(q&&nrm(p.title+' '+p.author).indexOf(q)<0)return false;
+    return true;});
+}
+function feedListHTML(posts){
+  var f=ff(),q=nrm(f.q).trim(),ads=CC.ads.filter(function(x){return x.active!==false&&x.link;});
+  var list=posts.filter(function(p){
+    if(f.tab==='seguindo'&&!(p.cloud&&CC.myFollowing&&CC.myFollowing[p.authorUid]))return false;
+    if(f.inst&&p.instrument!==f.inst)return false;
+    if(q&&nrm(p.title+' '+p.author).indexOf(q)<0)return false;
+    return true;});
+  if(!list.length)return '<p class="muted">'+((f.tab==='seguindo'&&!f.inst&&!q)?'Você ainda não segue ninguém que tenha vídeos. Toque em Ver músicos para encontrar pessoas.':'Nenhum vídeo encontrado com esses filtros.')+'</p>';
   var out=[],k=0;
-  posts.forEach(function(p,i){out.push(postCard(p));if(ads.length&&(i+1)%3===0)out.push(adCard(ads[k++%ads.length]));});
-  if(ads.length&&posts.length<3)out.push(adCard(ads[0]));
-  main.innerHTML='<h1 class="h1">Vídeos</h1>'+pplBtn()+top+'<div class="list">'+out.join('')+'</div>'+warn;
+  list.forEach(function(p,i){out.push(postCard(p));if(ads.length&&(i+1)%3===0)out.push(adCard(ads[k++%ads.length]));});
+  if(ads.length&&list.length<3)out.push(adCard(ads[0]));
+  var more=(CC.on&&CC.m&&CC.posts.length>=(CC.limit||40))?'<button type="button" class="btn" data-act="more">Carregar mais vídeos</button>':'';
+  return '<div class="list">'+out.join('')+'</div>'+more;
+}
+var reelsIO=null;
+function reelsStop(){if(reelsIO){try{reelsIO.disconnect();}catch(e){}reelsIO=null;}document.querySelectorAll('.reels video').forEach(function(v){try{v.pause();}catch(e){}});}
+function rlSoundIcon(){return S.rlMuted===true?'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m16 9 6 6m0-6-6 6"/></svg><span>Mudo</span>':'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.500 8.500a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>Som</span>';}
+function rlLiked(p){return p.likes.indexOf(p.cloud?(CC.user?CC.user.uid:'~'):who())>=0;}
+function rlItem(p){
+  var chs=[],seen={};p.events.forEach(function(e){if(e.label>=0&&!seen[e.label]){seen[e.label]=1;chs.push(E.chordName(e.label,prefs.flats));}});
+  var by=(p.cloud&&p.authorUid)?'<button type="button" class="rlb" data-act="rlauthor" data-id="'+esc(p.authorUid)+'" aria-label="Ver perfil de '+esc(p.author)+'">'+avatarHTML(p.authorUid,p.author,44)+'</button>':'';
+  var nc=p.cloud?(p.commentCount||0):(p.comments?p.comments.length:0);
+  return '<section class="rl paused" data-id="'+esc(p.id)+'"><video src="'+urlFor(p)+'" playsinline loop muted preload="metadata"></video>'+
+    '<button type="button" class="rltap" data-act="rlplay" aria-label="Tocar ou pausar"></button><div class="rlhint" aria-hidden="true">▶</div>'+
+    '<div class="over" aria-hidden="true"></div>'+
+    '<div class="rlinfo"><b>'+esc(p.title)+'</b><span>'+esc(p.author)+' · '+esc(INSTR[p.instrument]||'')+'</span>'+(p.desc?'<span class="rld">'+esc(p.desc)+'</span>':'')+(chs.length?'<span>'+chs.slice(0,8).map(esc).join(' · ')+'</span>':'')+'</div>'+
+    '<div class="rlact">'+by+
+    '<button type="button" class="rlb" data-act="rllike" data-id="'+esc(p.id)+'" aria-pressed="'+rlLiked(p)+'" aria-label="Curtir">'+heart(rlLiked(p))+'<span class="rln">'+p.likes.length+'</span></button>'+
+    '<button type="button" class="rlb" data-act="rlcomment" data-id="'+esc(p.id)+'" aria-label="Comentários"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/></svg><span class="rlc">'+nc+'</span></button>'+
+    '<button type="button" class="rlb" data-act="rlshare" data-id="'+esc(p.id)+'" aria-label="Compartilhar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg><span>Enviar</span></button>'+
+    '<button type="button" class="rlb" data-act="rlopen" data-id="'+esc(p.id)+'" aria-label="Ver cifra completa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Cifra</span></button>'+
+    '<button type="button" class="rlb" data-act="rlplay" aria-label="Tocar ou pausar"><svg class="ic-play" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="ic-pause" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg><span>Tocar</span></button>'+
+    '<button type="button" class="rlb rlsnd" data-act="rlsound" aria-label="Ligar ou desligar o som">'+rlSoundIcon()+'</button>'+
+    '</div></section>';
+}
+function rlOver(sec,p,t){
+  var i=activeIdx(p.events,t||0),lab=i>=0?p.events[i].label:-1;
+  if(sec._i===i&&sec._ok)return;sec._i=i;sec._ok=1;
+  var ov=sec.querySelector('.over'),h='';
+  if(lab>=0){var g=(p.instrument==='violao'||p.instrument==='guitarra');h='<div class="ovn">'+esc(E.chordName(lab,prefs.flats))+'</div>'+(g?diagram(lab):'');}
+  ov.innerHTML=h;
+}
+function renderReels(list){
+  reelsStop();
+  var tb=document.querySelector('.tabs').offsetHeight||80,hb=document.querySelector('header.bar').getBoundingClientRect().bottom||70,db=document.getElementById('demobar');
+  if(db)hb=Math.max(hb,db.getBoundingClientRect().bottom+4);
+  main.innerHTML='<div class="reels" id="reels" style="top:'+Math.round(hb)+'px;bottom:'+tb+'px"><button type="button" class="rlx" data-act="reelsoff">✕ Lista</button>'+list.map(rlItem).join('')+'</div>';
+  var box=$('#reels');
+  if(S.rlId){var cur0=box.querySelector('.rl[data-id="'+S.rlId+'"]');if(cur0)box.scrollTop=cur0.offsetTop;}
+  if('IntersectionObserver' in window){
+    reelsIO=new IntersectionObserver(function(es){es.forEach(function(en){
+      var sec=en.target,v=sec.querySelector('video');
+      if(en.isIntersecting&&en.intersectionRatio>=0.7){
+        S.rlId=sec.dataset.id;v.muted=S.rlMuted===true;
+        var pr=v.play();if(pr&&pr.catch)pr.catch(function(){sec.classList.add('paused');});
+      }else{try{v.pause();}catch(e){}}
+    });},{root:box,threshold:[0,0.7,1]});
+    box.querySelectorAll('.rl').forEach(function(sec){
+      var v=sec.querySelector('video'),p=findPost(sec.dataset.id);
+      v.addEventListener('play',function(){sec.classList.remove('paused');});
+      v.addEventListener('pause',function(){sec.classList.add('paused');});
+      v.addEventListener('timeupdate',function(){if(p)rlOver(sec,p,v.currentTime);});
+      v.addEventListener('loadeddata',function(){if(p)rlOver(sec,p,v.currentTime);});
+      reelsIO.observe(sec);
+    });
+  }
+}
+function paintReelsMeta(){
+  document.querySelectorAll('.reels .rl').forEach(function(sec){
+    var p=findPost(sec.dataset.id);if(!p)return;
+    var b=sec.querySelector('[data-act="rllike"]');if(b){b.setAttribute('aria-pressed',String(rlLiked(p)));b.innerHTML=heart(rlLiked(p))+'<span class="rln">'+p.likes.length+'</span>';}
+    var c=sec.querySelector('.rlc');if(c)c.textContent=p.cloud?(p.commentCount||0):(p.comments?p.comments.length:0);
+  });
+}
+function paintFeedList(){
+  var box=$('#flist');if(!box||cur)return;
+  box.innerHTML=feedListHTML(allPosts().slice().sort(function(a,b){return b.createdAt-a.createdAt;}));
 }
 
 /* ---------- Gravar ---------- */
-function renderNew(){
+function renderNewOld(){
   main.innerHTML='<h1 class="h1">Novo vídeo</h1>'+
   '<p class="sub">Grave você tocando ou escolha um vídeo que já está no celular. O app escuta o áudio e coloca as cifras.</p>'+
   '<div class="btn primary big pick"><span>Gravar vídeo agora</span><input id="fCam" type="file" accept="video/*" capture="environment" aria-label="Gravar vídeo agora"></div>'+
   '<div class="btn big pick"><span>Escolher da galeria</span><input id="fGal" type="file" accept="video/*" aria-label="Escolher vídeo da galeria"></div>'+
   '<section class="card"><label class="lbl" for="fAny">Se os botões acima não abrirem nada, use este</label><input id="fAny" class="field" type="file" accept="video/*,.mp4,.mov,.webm,.3gp,.mkv,.m4v"></section>'+
   '<p class="note">O botão de gravar abre a câmera do celular. Quando terminar, confirme o vídeo e você volta para cá. Deixe o violão perto do microfone e evite barulho de fundo para as cifras saírem melhores.</p>';
+}
+var camS={face:'environment',stream:null,rec:null,chunks:[],timer:0,cancel:false};
+function camTracks(){if(camS.stream){camS.stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});camS.stream=null;}}
+function camStop(){
+  clearInterval(camS.timer);
+  if(camS.rec&&camS.rec.state!=='inactive'){camS.cancel=true;try{camS.rec.stop();}catch(e){}}
+  camTracks();
+}
+function camBox(){
+  var tb=document.querySelector('.tabs').offsetHeight||80,hb=document.querySelector('header.bar').getBoundingClientRect().bottom||70,db=document.getElementById('demobar');
+  if(db)hb=Math.max(hb,db.getBoundingClientRect().bottom+4);
+  return 'top:'+Math.round(hb)+'px;bottom:'+tb+'px';
+}
+function renderNew(){
+  camStop();camS.native=false;
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){
+    camS.native=true;
+  }
+  var ic=function(d){return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';};
+  main.innerHTML='<div class="cam" id="cam" style="'+camBox()+'"><video id="camv" playsinline muted autoplay></video>'+
+    '<div id="camsay" class="camsay">Abrindo a câmera… Se o celular perguntar, toque em Permitir.</div>'+
+    '<div class="camtop"><span id="camtime" class="camtime" hidden>0:00</span><button type="button" class="camold" data-act="camold">Outras opções</button></div>'+
+    '<p class="camhint" id="camhint" hidden>Toque no botão vermelho para gravar você tocando e cantando. Os acordes aparecem depois.</p>'+
+    '<div class="camctl">'+
+      '<button type="button" class="cambtn" data-act="camflip" aria-label="Virar câmera: frente ou traseira">'+ic('<path d="M3 7h3l2-3h8l2 3h3v13H3z"/><path d="M9 14a3.500 3.500 0 0 1 6-2M15 14a3.500 3.500 0 0 1-6 2"/>')+'<span>Virar</span></button>'+
+      '<div id="camcenter"><button type="button" class="camrec" id="camrec" data-act="camrec" aria-label="Gravar vídeo"><i></i></button></div>'+
+      '<div class="cambtn pick" role="button" aria-label="Escolher vídeo dos arquivos do celular">'+ic('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')+'<span>Arquivos</span><input id="fGal" type="file" accept="video/*,.mp4,.mov,.webm,.3gp,.mkv,.m4v" aria-label="Escolher vídeo dos arquivos do celular"></div>'+
+    '</div></div>';
+  if(camS.native)camNative('este navegador não permite gravar dentro do app');else camStart();
+}
+function camWhy(e){var n=(e&&e.name)||'';return n==='NotAllowedError'?'a permissão da câmera ou do microfone foi negada':n==='NotFoundError'?'não achei câmera ou microfone':n==='NotReadableError'?'a câmera está em uso por outro app':n==='TimeoutError'?'a câmera demorou demais para responder':'erro '+n;}
+async function camGet(face,withAudio){
+  var base={width:{ideal:1280},height:{ideal:720}},au={echoCancellation:false,noiseSuppression:false,autoGainControl:false},md=navigator.mediaDevices;
+  var mk=function(fm){return {video:Object.assign({facingMode:fm},base),audio:withAudio?au:false};};
+  try{return await md.getUserMedia(mk({exact:face}));}
+  catch(e){var n=(e&&e.name)||'';if(n==='OverconstrainedError'||n==='ConstraintNotSatisfiedError'||n==='NotFoundError')return await md.getUserMedia(mk({ideal:face}));throw e;}
+}
+function camShow(stream){
+  var v=$('#camv');if(!v){stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});return false;}
+  camS.stream=stream;v.hidden=false;v.srcObject=stream;v.style.transform=camS.face==='user'?'scaleX(-1)':'none';var pp=v.play();if(pp&&pp.catch)pp.catch(function(){});return true;
+}
+function camNative(why){
+  camS.native=true;camTracks();
+  var v=$('#camv');if(v){v.srcObject=null;v.hidden=true;}
+  var say=$('#camsay');if(say){say.hidden=false;say.innerHTML='<b>A câmera não abriu dentro do app.</b><br>Motivo: '+esc(why)+'.'+(location.protocol==='file:'?'<br>Abrindo o arquivo direto do celular, o Chrome costuma bloquear a câmera interna. Quando o app estiver publicado em https, ela abre aqui.':'')+'<br><br>Toque no botão vermelho para gravar com a câmera do celular. O vídeo volta para cá com os acordes. Para virar a câmera, use o botão de virar da própria câmera do celular: aqui o app não consegue controlar isso.';}
+  var cc=$('#camcenter');if(cc)cc.innerHTML='<div class="camrec pick" role="button" aria-label="Gravar com a câmera do celular"><i></i><input id="fCam" type="file" accept="video/*" capture="'+camS.face+'" aria-label="Gravar com a câmera do celular"></div>';
+  var fl=document.querySelector('[data-act="camflip"] span');if(fl)fl.textContent=camS.face==='user'?'Frente':'Traseira';
+  var h=$('#camhint');if(h)h.hidden=true;
+}
+async function camStart(){
+  if(!$('#camv'))return;
+  var tm,p=camGet(camS.face,true),stream=null;
+  try{
+    stream=await Promise.race([p,new Promise(function(_,rej){tm=setTimeout(function(){rej({name:'TimeoutError'});},8000);})]);
+  }catch(e){
+    clearTimeout(tm);
+    p.then(function(st){st.getTracks().forEach(function(t){try{t.stop();}catch(x){}});},function(){});
+    if(S.view==='new'&&$('#camv'))camNative(camWhy(e));return;
+  }
+  clearTimeout(tm);
+  if(S.view!=='new'||!$('#camv')){stream.getTracks().forEach(function(t){try{t.stop();}catch(e){}});return;}
+  camTracks();camShow(stream);
+  var say=$('#camsay');if(say)say.hidden=true;var h=$('#camhint');if(h)h.hidden=false;
+  setTimeout(function(){var v=$('#camv');if(S.view==='new'&&v&&camS.stream===stream&&!camS.native&&!(v.videoWidth>0))camNative('a imagem da câmera não apareceu');},4000);
+}
+async function camFlip(){
+  if(camS.native){
+    camS.face=camS.face==='user'?'environment':'user';var f=$('#fCam');if(f)f.setAttribute('capture',camS.face);
+    var fl=document.querySelector('[data-act="camflip"] span');if(fl)fl.textContent=camS.face==='user'?'Frente':'Traseira';
+    toast((camS.face==='user'?'Pedi a câmera da frente.':'Pedi a câmera de trás.')+' Alguns celulares ignoram esse pedido. Se abrir a câmera errada, use o botão de virar da própria câmera do celular.');return;
+  }
+  if(camS.busy)return;if(camS.rec&&camS.rec.state==='recording')return;
+  var old=camS.stream,prev=camS.face,next=prev==='user'?'environment':'user',btn=document.querySelector('[data-act="camflip"]');
+  camS.busy=true;if(btn)btn.style.opacity='.5';toast(next==='user'?'Virando para a câmera da frente…':'Virando para a câmera de trás…');
+  var audio=old?old.getAudioTracks():[];
+  if(old)old.getVideoTracks().forEach(function(t){try{t.stop();}catch(e){}});
+  await new Promise(function(r){setTimeout(r,300);});
+  var vs=null;
+  try{vs=await camGet(next,audio.length===0);}
+  catch(e){
+    try{vs=await camGet(prev,audio.length===0);}catch(e2){vs=null;}
+    camS.busy=false;if(btn)btn.style.opacity='';
+    if(vs){var st=new MediaStream(audio.concat(vs.getTracks()));camS.face=prev;camShow(st);toast('Não consegui virar a câmera ('+camWhy(e)+'). Voltei para a anterior.');}
+    else toast('Não consegui virar a câmera ('+camWhy(e)+').');
+    return;
+  }
+  camS.busy=false;if(btn)btn.style.opacity='';
+  if(S.view!=='new'||!$('#camv')){vs.getTracks().concat(audio).forEach(function(t){try{t.stop();}catch(e){}});return;}
+  var vt=vs.getVideoTracks()[0],st2=new MediaStream(audio.concat(vs.getTracks()));
+  camS.face=next;camShow(st2);
+  var real=vt&&vt.getSettings?vt.getSettings().facingMode:null;
+  if(real&&real!==next)toast('Este celular não informou qual câmera abriu. Se a imagem não mudou, toque em Virar de novo.');
+}
+function camRec(){
+  if(camS.rec&&camS.rec.state==='recording'){camS.rec.stop();return;}
+  if(!camS.stream){toast('A câmera ainda não abriu.');return;}
+  var types=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'],mt='';
+  for(var i=0;i<types.length;i++){try{if(MediaRecorder.isTypeSupported(types[i])){mt=types[i];break;}}catch(e){}}
+  var rec;try{rec=new MediaRecorder(camS.stream,mt?{mimeType:mt,videoBitsPerSecond:2000000}:{});}catch(e){toast('Este aparelho não conseguiu iniciar a gravação.');return;}
+  camS.chunks=[];camS.cancel=false;
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)camS.chunks.push(e.data);};
+  rec.onstop=function(){
+    clearInterval(camS.timer);var type=(rec.mimeType||mt||'video/webm').split(';')[0],cancel=camS.cancel;camS.cancel=false;camS.rec=null;
+    var blob=new Blob(camS.chunks,{type:type});camS.chunks=[];
+    if(cancel)return;
+    camTracks();
+    if(!blob.size){toast('A gravação saiu vazia. Tente de novo.');renderNew();return;}
+    startDraft(new File([blob],'gravacao.'+(type.indexOf('mp4')>=0?'mp4':'webm'),{type:type}));
+  };
+  rec.start(1000);camS.rec=rec;var t0=Date.now(),cam=$('#cam'),tm=$('#camtime'),hint=$('#camhint');
+  cam.classList.add('recording');$('#camrec').classList.add('on');$('#camrec').setAttribute('aria-label','Parar gravação');if(hint)hint.hidden=true;if(tm){tm.hidden=false;}
+  camS.timer=setInterval(function(){var sec=Math.floor((Date.now()-t0)/1000);if(tm)tm.textContent=fmt(sec);var tot=0;camS.chunks.forEach(function(x){tot+=x.size;});if(tot>=140*1024*1024){toast('Chegou ao limite de 150 MB para publicar. Parando a gravação.');if(camS.rec&&camS.rec.state==='recording')camS.rec.stop();}},250);
+}
+function cutPanelHTML(){return '<div class="panel" data-p="corte" hidden>'+PCLOSE+'<section class="card"><h2 class="h2">Cortar e juntar</h2>'+
+  '<p class="muted">1. Toque num pedaço da lista. 2. No vídeo abaixo, ache o ponto e toque em ✂ Cortar aqui. 3. Apague o pedaço que não quer. Para juntar, toque em Adicionar vídeo.</p>'+
+  '<video id="cutv" class="cutv" controls playsinline preload="metadata"></video>'+
+  '<div class="row"><button type="button" class="btn primary" data-act="cutsplit">✂ Cortar aqui</button><div class="btn pick" role="button" aria-label="Adicionar outro vídeo"><span>+ Adicionar vídeo</span><input id="cutAdd" type="file" accept="video/*,.mp4,.mov,.webm,.3gp,.mkv,.m4v" aria-label="Adicionar outro vídeo"></div></div>'+
+  '<div id="cutlist" class="cutlist"></div><p id="cutinfo" class="muted"></p>'+
+  '<p class="note">Ao aplicar, o vídeo é refeito já com os cortes. Leva o mesmo tempo do vídeo novo e a tela precisa ficar aberta. Os acordes são calculados de novo, então corte antes de ajustar os acordes à mão.</p>'+
+  '<button type="button" class="btn primary big" data-act="cutapply">Aplicar cortes</button>'+
+  '<div id="cutprog" class="cutprog" hidden><div class="bar"><i id="cutbar"></i></div><span id="cuttxt"></span></div></section></div>';}
+function cutInit(){
+  var c=cur;if(!c||c.mode!=='draft')return;
+  if(!c.cut){
+    var d=vid&&vid.duration;if(!isFinite(d)||!d){toast('Espere o vídeo carregar e abra Cortar de novo.');return;}
+    c.cut={clips:[{src:'m',s:0,e:d,name:'Vídeo principal'}],sel:0,srcs:{m:{url:c.url}},main:d,n:0};
+    var v=$('#cutv');v.addEventListener('timeupdate',function(){var k=c.cut&&c.cut.clips[c.cut.sel];if(k&&v.dataset.src===k.src&&v.currentTime>=k.e-0.02&&!v.paused){v.pause();v.currentTime=Math.max(k.s,k.e-0.05);}});
+    cutLoad();
+  }
+  paintCut();
+}
+function cutLoad(){
+  var c=cur,v=$('#cutv');if(!c||!c.cut||!v)return;
+  var k=c.cut.clips[c.cut.sel];if(!k)return;
+  if(v.dataset.src!==k.src){v.dataset.src=k.src;v.addEventListener('loadedmetadata',function f(){v.removeEventListener('loadedmetadata',f);try{v.currentTime=k.s;}catch(e){}});v.src=c.cut.srcs[k.src].url;}
+  else{try{v.currentTime=k.s;}catch(e){}}
+}
+function cutTotal(){var c=cur;return c&&c.cut?c.cut.clips.reduce(function(a,k){return a+(k.e-k.s);},0):0;}
+function paintCut(){
+  var c=cur,box=$('#cutlist');if(!c||!c.cut||!box)return;var ct=c.cut,n=ct.clips.length;
+  box.innerHTML=ct.clips.map(function(k,i){return '<div class="cutrow'+(i===ct.sel?' sel':'')+'" data-act="cutsel" data-i="'+i+'"><b>'+(i+1)+'</b><span>'+esc(k.name)+' · '+fmt(k.s)+' → '+fmt(k.e)+' ('+fmt(k.e-k.s)+')</span>'+
+    (i>0?'<button type="button" class="btn" data-act="cutmove" data-i="'+i+'" data-d="-1" aria-label="Mover para antes">◀</button>':'')+(i<n-1?'<button type="button" class="btn" data-act="cutmove" data-i="'+i+'" data-d="1" aria-label="Mover para depois">▶</button>':'')+
+    '<button type="button" class="btn danger" data-act="cutdel" data-i="'+i+'">Apagar</button></div>';}).join('');
+  var t=cutTotal(),inf=$('#cutinfo');if(inf)inf.textContent='Vídeo final: '+fmt(t)+' ('+n+(n===1?' pedaço':' pedaços')+').';
+}
+function cutAddFile(f){
+  var c=cur;if(!c||!c.cut||!f)return;if(!isVideo(f)){toast('Escolha um arquivo de vídeo.');return;}
+  var u=URL.createObjectURL(f),v=document.createElement('video');v.preload='metadata';
+  v.onloadedmetadata=function(){
+    var d=v.duration;if(!isFinite(d)||!d){toast('Não consegui ler a duração desse vídeo.');URL.revokeObjectURL(u);return;}
+    var id='a'+(++c.cut.n);c.cut.srcs[id]={url:u,file:f};c.cut.clips.push({src:id,s:0,e:d,name:(f.name||'Outro vídeo').slice(0,24)});c.cut.sel=c.cut.clips.length-1;paintCut();cutLoad();toast('Vídeo adicionado no fim.');
+  };
+  v.onerror=function(){toast('Este aparelho não consegue ler esse vídeo.');URL.revokeObjectURL(u);};
+  v.src=u;
+}
+function cutPickType(){var ts=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];for(var i=0;i<ts.length;i++){try{if(MediaRecorder.isTypeSupported(ts[i]))return ts[i];}catch(e){}}return '';}
+function cutRender(ct,prog){
+  return (async function(){
+    var clips=ct.clips,total=clips.reduce(function(a,k){return a+(k.e-k.s);},0),done=0;
+    var v=document.createElement('video');v.playsInline=true;v.preload='auto';var cs=null;
+    var load=function(id){return new Promise(function(res,rej){v.onloadedmetadata=function(){res();};v.onerror=function(){rej(new Error('Não consegui ler um dos vídeos.'));};v.src=ct.srcs[id].url;cs=id;});};
+    await load(clips[0].src);
+    var W=v.videoWidth||640,H=v.videoHeight||360,k0=Math.min(1,1280/Math.max(W,H));W=Math.max(2,Math.round(W*k0/2)*2);H=Math.max(2,Math.round(H*k0/2)*2);
+    var cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
+    var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),sn=ac.createMediaElementSource(v),dest=ac.createMediaStreamDestination();sn.connect(dest);
+    try{await ac.resume();}catch(e){}
+    var draw=function(){g.fillStyle='#000';g.fillRect(0,0,W,H);var vw=v.videoWidth,vh=v.videoHeight;if(!vw||!vh)return;var sc=Math.min(W/vw,H/vh),dw=vw*sc,dh=vh*sc;g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);};
+    draw();
+    var st=new MediaStream(cv.captureStream(30).getVideoTracks().concat(dest.stream.getAudioTracks())),mt=cutPickType(),chunks=[];
+    var rec=new MediaRecorder(st,mt?{mimeType:mt,videoBitsPerSecond:2500000}:{});
+    rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};rec.start(500);
+    try{
+      for(var i=0;i<clips.length;i++){
+        var k=clips[i];if(cs!==k.src)await load(k.src);
+        if(Math.abs(v.currentTime-k.s)>0.01){await new Promise(function(res){v.onseeked=function(){v.onseeked=null;res();};v.currentTime=k.s;});}
+        await v.play();
+        await new Promise(function(res){
+          var tick=function(){draw();prog(Math.min(1,(done+Math.max(0,v.currentTime-k.s))/total));
+            if(v.currentTime>=k.e-0.02||v.ended){v.pause();res();}else setTimeout(tick,33);};tick();});
+        done+=k.e-k.s;
+      }
+    }finally{
+      await new Promise(function(res){rec.onstop=res;try{rec.stop();}catch(e){res();}});
+      try{ac.close();}catch(e){}
+    }
+    return new Blob(chunks,{type:(mt||'video/webm').split(';')[0]});
+  })();
+}
+async function cutApply(){
+  var c=cur,ct=c&&c.cut;if(!ct){toast('Abra a aba Cortar e faça os cortes antes.');return;}
+  if(c.busy){toast('Espere terminar o que está em andamento.');return;}
+  if(ct.clips.length===1&&ct.clips[0].src==='m'&&ct.clips[0].s<=0.05&&ct.clips[0].e>=ct.main-0.05){toast('Ainda não há nada cortado ou juntado.');return;}
+  var title=(c.post.title||''),inst=c.post.instrument,desc=c.post.desc||'';
+  c.busy=true;var pb=$('#cutprog'),bar=$('#cutbar'),tx=$('#cuttxt');if(pb)pb.hidden=false;try{if(vid)vid.pause();var cv0=$('#cutv');if(cv0)cv0.pause();}catch(e){}
+  var blob;
+  try{blob=await cutRender(ct,function(p){if(bar)bar.style.width=Math.round(p*100)+'%';if(tx)tx.textContent='Refazendo o vídeo… '+Math.round(p*100)+'%. Deixe esta tela aberta.';});}
+  catch(e){c.busy=false;if(pb)pb.hidden=true;toast('Não consegui refazer o vídeo: '+((e&&e.message)||'erro')+'.');return;}
+  c.busy=false;
+  if(!blob||!blob.size){if(pb)pb.hidden=true;toast('O vídeo saiu vazio. Tente de novo.');return;}
+  startDraft(new File([blob],'editado.webm',{type:blob.type||'video/webm'}));
+  var nc=cur;if(nc){nc.post.title=title;nc.post.desc=desc;nc.post.instrument=inst;var a=$('#fTitle');if(a)a.value=title;var b=$('#fDesc');if(b)b.value=desc;var d=$('#fInst');if(d)d.value=inst;}
+  toast('Vídeo cortado. Conferindo os acordes de novo…');
 }
 function isVideo(f){return /^video\//.test(f.type)||(!f.type&&/\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(f.name||''));}
 function startDraft(file){
@@ -627,37 +979,64 @@ function openDetail(mode,p,url){
   var c=cur,draft=mode==='draft',src=draft?url:urlFor(p);
   if(p.cloud&&CC.m)cloudWatchComments(c);
   var head=draft?
-    '<button type="button" class="btn ghost" data-act="back">← Descartar e voltar</button>'+
+    '<button type="button" class="btn ghost" data-act="back">← Descartar e voltar</button>'+'<div><h1 class="h1">Editar e publicar</h1><p class="sub">Confira os acordes, ajuste o que precisar e depois publique para os outros verem.</p></div>'+
     '<section class="card"><div><label class="lbl" for="fTitle">Nome da música</label><input id="fTitle" class="field" maxlength="80" placeholder="Ex.: Trem-bala" value="'+esc(p.title)+'"></div>'+
-    '<div><label class="lbl" for="fInst">Instrumento</label><select id="fInst" class="field">'+instrOptions(p.instrument)+'</select></div></section>':
+    '<div><label class="lbl" for="fInst">Instrumento</label><select id="fInst" class="field">'+instrOptions(p.instrument)+'</select></div><div><label class="lbl" for="fDesc">Descrição (opcional)</label><textarea id="fDesc" class="field" maxlength="300" rows="2" placeholder="Conte algo sobre a música ou como tocar"></textarea></div>'+((CC.on&&p.blob&&p.blob.size>150*1024*1024)?'<p class="note">Este vídeo tem '+Math.round(p.blob.size/1048576)+' MB. Para publicar online o máximo é 150 MB. Escolha um vídeo menor.</p>':'')+'</section>':
     '<button type="button" class="btn ghost" data-act="back">← Voltar</button>'+
-    '<div><h1 class="h1">'+esc(p.title)+'</h1><p class="sub">'+(p.cloud&&p.authorUid?'<button type="button" class="btn ghost" style="display:inline-flex;min-height:2.4rem;padding-inline:.2rem" data-act="pvfrom" data-id="'+esc(p.authorUid)+'">'+avatarHTML(p.authorUid,p.author,26)+'<span>'+esc(p.author)+'</span></button>':esc(p.author))+' · '+esc(INSTR[p.instrument]||'')+' · '+esc(new Date(p.createdAt).toLocaleDateString('pt-BR',{day:'numeric',month:'short'}))+'</p></div>';
+    '<div><h1 class="h1">'+esc(p.title)+'</h1><p class="sub">'+(p.cloud&&p.authorUid?'<button type="button" class="btn ghost" style="display:inline-flex;min-height:2.4rem;padding-inline:.2rem" data-act="pvfrom" data-id="'+esc(p.authorUid)+'">'+avatarHTML(p.authorUid,p.author,26)+'<span>'+esc(p.author)+'</span></button>':esc(p.author))+' · '+esc(INSTR[p.instrument]||'')+' · '+esc(new Date(p.createdAt).toLocaleDateString('pt-BR',{day:'numeric',month:'short'}))+'</p>'+(p.desc?'<p class="desc">'+esc(p.desc)+'</p>':'')+'</div>';
   main.innerHTML=head+
     '<div class="stage"><video id="vid" src="'+src+'" controls playsinline preload="auto"></video><div id="over" class="over" aria-hidden="true"></div></div>'+
-    '<div class="row"><button type="button" class="btn" data-act="seek" data-d="-5">−5 s</button><button type="button" class="btn" data-act="seek" data-d="5">+5 s</button><button type="button" class="btn" data-act="speed" id="speedBtn">Velocidade 1×</button></div>'+
+    '<div class="row slim"><button type="button" class="btn" data-act="seek" data-d="-5">−5 s</button><button type="button" class="btn" data-act="seek" data-d="5">+5 s</button><button type="button" class="btn" data-act="speed" id="speedBtn">Velocidade 1×</button></div>'+
     (draft?'<section id="analysis" class="card" aria-live="polite"></section>':'')+
-    '<section id="nowp" class="card"></section>'+
-    '<section id="tone" class="card" hidden></section>'+
-    '<section class="card"><h2 class="h2">Cifra</h2><div id="chips" class="chips"></div><div id="editor"></div></section>'+
-    '<section class="card"><h2 class="h2">Compartilhar a cifra</h2><p class="muted">Texto com os acordes e o tempo de cada trecho, ou uma imagem com os diagramas.</p><div class="row"><button type="button" class="btn" data-act="copytxt">Copiar texto</button><button type="button" class="btn" data-act="sharetxt">Enviar texto</button><button type="button" class="btn primary" data-act="saveimg">Imagem da cifra</button></div></section>'+
+    (draft?'':likeRowHTML(p))+ptabsHTML(p,draft)+
+    '<div class="panel" data-p="acorde" hidden>'+PCLOSE+'<section id="nowp" class="card"></section></div>'+
+    '<div class="panel" data-p="tom" hidden>'+PCLOSE+'<section id="tone" class="card" hidden></section></div>'+
+    '<div class="panel" data-p="cifra" hidden>'+PCLOSE+'<section class="card"><h2 class="h2">Cifra</h2><div id="chips" class="chips"></div><div id="editor"></div></section></div>'+
+    (draft?cutPanelHTML():'')+'<div class="panel" data-p="share" hidden>'+PCLOSE+'<section class="card"><h2 class="h2">Compartilhar a cifra</h2><p class="muted">Texto com os acordes e o tempo de cada trecho, ou uma imagem com os diagramas.</p><div class="row"><button type="button" class="btn" data-act="copytxt">Copiar texto</button><button type="button" class="btn" data-act="sharetxt">Enviar texto</button><button type="button" class="btn primary" data-act="saveimg">Imagem da cifra</button></div></section></div>'+
     (draft?'<div class="row"><button type="button" class="btn primary big" data-act="publish">Publicar no feed</button></div>':socialHTML(p));
   vid=$('#vid');
+  vid.addEventListener('loadedmetadata',function(){var vv=vid;if(vv.duration===Infinity){var h=function(){vv.removeEventListener('timeupdate',h);vv.currentTime=0;};vv.addEventListener('timeupdate',h);vv.currentTime=1e7;}});
   vid.addEventListener('play',function(){if(cur!==c)return;cancelAnimationFrame(c.raf);loop();});
   ['seeked','timeupdate','pause','loadedmetadata'].forEach(function(n){vid.addEventListener(n,function(){syncNow();});});
   vid.addEventListener('error',function(){if(cur!==c)return;if(draft)showA('done','Este aparelho não consegue tocar esse vídeo. Tente gravar de novo ou escolher outro.');else toast('Não consegui tocar este vídeo.');});
   renderChips();renderEditor();syncNow(true);paintTone();
+  if(draft)openPanel('cifra',false,true);
   window.scrollTo(0,0);try{main.focus({preventScroll:true});}catch(e){}
 }
-function socialHTML(p){
+var PCLOSE='<button type="button" class="btn ghost" data-act="panelclose">✕ Fechar</button>';
+var PIC={acorde:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M5 9h14M5 15h14M10 3v18M15 3v18"/></svg>',
+ cifra:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+ tom:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+ share:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg>',
+ coment:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/></svg>',
+ corte:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.100 15.900M14.500 14.500 20 20M8.100 8.100 12 12"/></svg>',
+ mais:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'};
+function hasMore(p){return !!(canManage(p)||(p.cloud&&(CC.admin||!isMine(p))));}
+function ptabsHTML(p,draft){
+  var L=[['acorde','Acorde'],['cifra','Cifra'],['tom','Tom'],['share','Compartilhar']];if(draft)L.splice(2,0,['corte','Cortar']);
+  if(!draft){L.push(['coment','Comentários']);if(hasMore(p))L.push(['mais','Mais']);}
+  return '<div class="ptabs" role="group" aria-label="Seções do vídeo">'+L.map(function(x){return '<button type="button" class="ptab" data-act="panel" data-p="'+x[0]+'" aria-expanded="false">'+PIC[x[0]]+'<span>'+x[1]+'</span></button>';}).join('')+'</div>';
+}
+function openPanel(n,tg,quiet){
+  var o=document.querySelector('.panel:not([hidden])'),on=o?o.dataset.p:null;if(tg&&on===n)n=null;
+  document.querySelectorAll('.panel').forEach(function(p){p.hidden=p.dataset.p!==n;});
+  document.querySelectorAll('.ptab').forEach(function(b){b.setAttribute('aria-expanded',b.dataset.p===n?'true':'false');});
+  if(n==='corte')cutInit();
+  if(n&&!quiet){var pn=document.querySelector('.panel[data-p="'+n+'"]');if(pn&&pn.scrollIntoView)pn.scrollIntoView({block:'start',behavior:'smooth'});}
+}
+function likeRowHTML(p){
   var liked=p.likes.indexOf(p.cloud?(CC.user?CC.user.uid:'~'):who())>=0;
-  return '<section class="card"><div class="row"><button type="button" class="btn like" data-act="like" id="likeBtn" aria-pressed="'+liked+'">'+heart(liked)+'<span id="likeN">'+p.likes.length+'</span> Curtir</button>'+
-    (canManage(p)?'<button type="button" class="btn" data-act="editchords" id="editBtn">Editar acordes</button>':'')+'</div>'+
-    '<h2 class="h2">Comentários</h2><div id="cmts">'+cmtHTML(p)+'</div>'+
+  return '<div class="row"><button type="button" class="btn like" data-act="like" id="likeBtn" aria-pressed="'+liked+'">'+heart(liked)+'<span id="likeN">'+p.likes.length+'</span> Curtir</button>'+
+    (canManage(p)?'<button type="button" class="btn" data-act="editchords" id="editBtn">Editar acordes</button>':'')+'</div>';
+}
+function socialHTML(p){
+  return '<div class="panel" data-p="coment" hidden>'+PCLOSE+'<section class="card"><h2 class="h2">Comentários</h2><div id="cmts">'+cmtHTML(p)+'</div>'+
     '<div><label class="lbl" for="cIn">Escreva um comentário</label><textarea id="cIn" class="field" maxlength="500" rows="2" enterkeyhint="send"></textarea></div>'+
-    '<button type="button" class="btn primary big" data-act="comment" id="sendC"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.500 21l-4.500-7-7-4.500z"/></svg>Enviar comentário</button></section>'+
+    '<button type="button" class="btn primary big" data-act="comment" id="sendC"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.500 21l-4.500-7-7-4.500z"/></svg>Enviar comentário</button></section></div>'+
+    (hasMore(p)?'<div class="panel" data-p="mais" hidden>'+PCLOSE+'<section class="card"><h2 class="h2">Mais opções</h2>'+
     (canManage(p)?'<button type="button" class="btn danger" data-act="del">Apagar este vídeo</button>':'')+(p.cloud&&CC.admin&&!isMine(p)?'<button type="button" class="btn danger" data-act="blockauthor" data-id="'+esc(p.authorUid)+'">Bloquear '+esc(p.author)+'</button>':'')+
     (p.cloud&&CC.admin?'<button type="button" class="btn" data-act="hidepost">'+(p.hidden?'Mostrar este vídeo no feed':'Ocultar este vídeo do feed')+'</button>':'')+
-    (p.cloud&&!isMine(p)?'<button type="button" class="btn" data-act="repopen" data-kind="post">Denunciar este vídeo</button><div id="repbox"></div>':'');
+    (p.cloud&&!isMine(p)?'<button type="button" class="btn" data-act="repopen" data-kind="post">Denunciar este vídeo</button><div id="repbox"></div>':'')+'</section></div>':'');
 }
 function cmtHTML(p){
   if(!p.comments.length)return '<p class="muted">Seja o primeiro a comentar.</p>';
@@ -711,7 +1090,8 @@ function paintNow(){
   var c=cur;if(!c)return;
   var ev=c.post.events,i=c.active,fl=prefs.flats,lab=i>=0?ev[i].label:null;
   var dl=(lab!=null&&lab>=0)?dispLabel(lab):lab,capo=c.capo||0;
-  $('#over').textContent=(dl!=null&&dl>=0)?E.chordName(dl,fl):'';
+  var ovh='';if(dl!=null&&dl>=0){var og=(c.post.instrument==='violao'||c.post.instrument==='guitarra');ovh='<div class="ovn">'+esc(E.chordName(dl,fl))+'</div>'+(og?diagram(shiftLabel(dl,-capo)):'');}
+  $('#over').innerHTML=ovh;
   var next=[];for(var k=i+1;k<ev.length&&next.length<4;k++)next.push(dispName(ev[k].label));
   var np=$('#nowp');
   if(lab==null){np.innerHTML='<p class="muted">'+(ev.length?'Dê play para ver o acorde da hora aqui.':'Os acordes aparecem aqui junto com o vídeo.')+'</p>'+(ev.length&&next.length?'<p class="next">Primeiros: '+next.map(esc).join(' → ')+'</p>':'');return;}
@@ -829,7 +1209,7 @@ async function publish(){
   if(c.busy){toast('Espere a análise terminar.');return;}
   if(CC.on){if(!CC.m){toast('Conectando à nuvem… tente de novo em instantes.');return;}publishCloud();return;}
   var p=c.post;
-  p.title=(p.title||'').trim()||'Sem título';p.duration=vid.duration||0;p.createdAt=Date.now();p.author=who();
+  p.title=(p.title||'').trim()||'Sem título';p.desc=(p.desc||'').trim().slice(0,300);p.duration=vid.duration||0;p.createdAt=Date.now();p.author=who();
   S.urls[p.id]=c.url;c.url=null;S.posts.push(p);
   var ok=false;
   if(S.idb){ok=await DB.put('blobs',{id:p.id,blob:p.blob});if(ok)ok=await saveMeta(p);}
@@ -851,6 +1231,37 @@ main.addEventListener('click',function(e){
       if(c&&c.mode==='draft'){twice('discard',el,'Toque de novo para descartar',function(){go('new');toast('Rascunho descartado.');});}
       else go('feed');
       break;
+    case 'reelson':ff().view='rolagem';renderFeed();break;
+    case 'reelsoff':ff().view='lista';reelsStop();renderFeed();break;
+    case 'rlplay':{var rs=el.closest('.rl'),rv=rs.querySelector('video');if(rv.paused){rv.muted=S.rlMuted===true;rv.play().catch(function(){toast('Toque de novo para tocar o vídeo.');});}else rv.pause();break;}
+    case 'rlsound':{S.rlMuted=!(S.rlMuted===true);document.querySelectorAll('.reels video').forEach(function(v){v.muted=S.rlMuted;});document.querySelectorAll('.rlsnd').forEach(function(x){x.innerHTML=rlSoundIcon();});break;}
+    case 'rllike':{var lp=findPost(el.dataset.id);if(!lp)break;
+      if(lp.cloud){cloudLike(lp,{setAttribute:function(){},innerHTML:''}).then(paintReelsMeta);break;}
+      var ln=who(),lx=lp.likes.indexOf(ln);if(lx>=0)lp.likes.splice(lx,1);else lp.likes.push(ln);persistMeta(lp);paintReelsMeta();break;}
+    case 'rlcomment':{var cp=findPost(el.dataset.id);if(cp){S.rlId=cp.id;reelsStop();openDetail('post',cp);openPanel('coment');}break;}
+    case 'rlopen':{var op=findPost(el.dataset.id);if(op){S.rlId=op.id;reelsStop();openDetail('post',op);openPanel('cifra',false,true);}break;}
+    case 'rlauthor':{S.rlId=(el.closest('.rl')||{dataset:{}}).dataset.id;reelsStop();openProfile(el.dataset.id,'feed');break;}
+    case 'rlshare':{var sp=findPost(el.dataset.id);if(!sp)break;
+      var seen2={},ch2=[];sp.events.forEach(function(e){if(e.label>=0&&!seen2[e.label]){seen2[e.label]=1;ch2.push(E.chordName(e.label,prefs.flats));}});
+      var st='"'+sp.title+'" por '+sp.author+' no CifraCam'+(ch2.length?'\nAcordes: '+ch2.join(' · '):'');
+      if(navigator.share){navigator.share({title:sp.title,text:st}).catch(function(){});break;}
+      try{navigator.clipboard.writeText(st).then(function(){toast('Texto copiado. Cole onde quiser.');},function(){toast('Não consegui copiar.');});}catch(e2){toast('Não consegui copiar.');}break;}
+    case 'camflip':camFlip();break;
+    case 'camrec':camRec();break;
+    case 'camold':camStop();renderNewOld();break;
+    case 'cutsel':{var ci=Number(el.dataset.i);if(c&&c.cut){c.cut.sel=ci;paintCut();cutLoad();}break;}
+    case 'cutsplit':{if(!c||!c.cut)break;var cv=$('#cutv'),ck=c.cut.clips[c.cut.sel],ct2=cv.currentTime;
+      if(!ck||cv.dataset.src!==ck.src||ct2<=ck.s+0.3||ct2>=ck.e-0.3){toast('Toque num pedaço da lista e escolha um ponto no meio dele.');break;}
+      var a1={src:ck.src,s:ck.s,e:ct2,name:ck.name},a2={src:ck.src,s:ct2,e:ck.e,name:ck.name};c.cut.clips.splice(c.cut.sel,1,a1,a2);c.cut.sel=c.cut.sel+1;paintCut();toast('Cortado em '+fmt(ct2)+'. Apague o pedaço que não quer.');break;}
+    case 'cutdel':{if(!c||!c.cut)break;var di=Number(el.dataset.i);if(c.cut.clips.length<2){toast('Precisa sobrar pelo menos um pedaço.');break;}
+      c.cut.clips.splice(di,1);c.cut.sel=Math.min(c.cut.sel>di?c.cut.sel-1:c.cut.sel,c.cut.clips.length-1);paintCut();cutLoad();break;}
+    case 'cutmove':{if(!c||!c.cut)break;var mi=Number(el.dataset.i),md=Number(el.dataset.d),mj=mi+md;if(mj<0||mj>=c.cut.clips.length)break;
+      var tmp=c.cut.clips[mi];c.cut.clips[mi]=c.cut.clips[mj];c.cut.clips[mj]=tmp;c.cut.sel=mj;paintCut();break;}
+    case 'cutapply':cutApply();break;
+    case 'fftab':ff().tab=el.dataset.v;renderFeed();break;
+    case 'more':CC.limit=(CC.limit||40)+40;if(CC.watchPosts)CC.watchPosts();toast('Carregando mais vídeos…');break;
+    case 'panel':openPanel(el.dataset.p,true);break;
+    case 'panelclose':openPanel(null);break;
     case 'seek':if(vid)vid.currentTime=Math.max(0,Math.min(vid.duration||1e9,vid.currentTime+Number(el.dataset.d)));break;
     case 'speed':{var rates=[1,0.75,0.5],i=(rates.indexOf(vid.playbackRate)+1)%rates.length;vid.playbackRate=rates[i];el.textContent='Velocidade '+String(rates[i]).replace('.',',')+'×';break;}
     case 'chip':{var i2=Number(el.dataset.i);ev=c.post.events[i2];if(!ev)break;if(c.editing)c.sel=i2;vid.currentTime=ev.t+0.01;renderEditor();syncNow(true);break;}
@@ -865,7 +1276,7 @@ main.addEventListener('click',function(e){
     case 'comment':{var ta=$('#cIn'),txt=(ta.value||'').trim();if(!txt){toast('Escreva algo antes de comentar.');break;}
       if(c.post.cloud){cloudComment(c.post,ta,txt);break;}c.post.comments.push({id:newId(),author:who(),text:txt.slice(0,500),t:Date.now()});ta.value='';$('#cmts').innerHTML=cmtHTML(c.post);persistMeta(c.post);toast('Comentário enviado.');break;}
     case 'del':twice('del',el,'Toque de novo para apagar',function(){var p3=c.post;go('feed');if(p3.cloud){cloudDelete(p3);return;}removePost(p3);renderFeed();toast('Vídeo apagado.');});break;
-    case 'editchords':c.editing=!c.editing;c.backup=c.editing?JSON.parse(JSON.stringify(c.post.events)):null;c.sel=-1;el.textContent=c.editing?'Parar de editar':'Editar acordes';renderEditor();markChips();break;
+    case 'editchords':c.editing=!c.editing;c.backup=c.editing?JSON.parse(JSON.stringify(c.post.events)):null;c.sel=-1;el.textContent=c.editing?'Parar de editar':'Editar acordes';renderEditor();markChips();if(c.editing)openPanel('cifra');break;
     case 'savechords':persistMeta(c.post);c.editing=false;c.backup=null;c.sel=-1;$('#editBtn').textContent='Editar acordes';renderEditor();markChips();toast('Cifra salva.');break;
     case 'discardchords':if(c.backup)c.post.events=c.backup;c.editing=false;c.backup=null;c.sel=-1;$('#editBtn').textContent='Editar acordes';renderChips();renderEditor();syncNow(true);break;
     case 'addchord':{pushUndo();var t=vid.currentTime||0,near=null;c.post.events.forEach(function(x){if(Math.abs(x.t-t)<0.3)near=x;});
@@ -925,6 +1336,8 @@ main.addEventListener('click',function(e){
     case 'repview':case 'rephide':case 'repdismiss':repDo(a,el.dataset.id);break;
     case 'repdel':case 'repblock':twice(a+el.dataset.id,el,'Toque de novo para confirmar',function(){repDo(a,el.dataset.id);});break;
     case 'login':cloudLogin();break;
+    case 'demostart':startDemo();break;
+    case 'demoexit':location.reload();break;
     case 'logout':cloudLogout();break;
     case 'adpost':adminAdPost(el);break;
     case 'adel':twice('adel'+el.dataset.id,el,'Toque de novo para remover',function(){adminAdDel(el.dataset.id);});break;
@@ -936,6 +1349,8 @@ main.addEventListener('click',function(e){
 });
 main.addEventListener('change',function(e){
   var t=e.target,c=cur;
+  if(t.id==='cutAdd'){var cf=t.files&&t.files[0];t.value='';if(cf)cutAddFile(cf);return;}
+  if(t.id==='ffInst'){ff().inst=t.value;paintFeedList();return;}
   if(t.id==='pPhoto'){var pf=t.files&&t.files[0];t.value='';if(pf)pvPhoto(pf);return;}
   if(t.id==='fCam'||t.id==='fGal'||t.id==='fAny'){var f=t.files&&t.files[0];t.value='';if(f)startDraft(f);return;}
   if(!c)return;
@@ -949,6 +1364,8 @@ main.addEventListener('keydown',function(e){
 main.addEventListener('input',function(e){
   var t=e.target;
   if(t.id==='fTitle'&&cur)cur.post.title=t.value;
+  if(t.id==='fDesc'&&cur)cur.post.desc=t.value.slice(0,300);
+  if(t.id==='ffQ'){ff().q=t.value;paintFeedList();}
   if(t.id==='sName'){prefs.name=t.value.slice(0,40);savePrefs();}
 });
 $('.tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-view]');if(b)go(b.dataset.view);});
@@ -995,21 +1412,25 @@ function refreshViews(){
   if(cur)return;
   var ae=document.activeElement;
   if(ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&main.contains(ae))return;
+  if(S.view==='feed'&&ff().view==='rolagem'&&document.getElementById('reels')){paintReelsMeta();return;}
   if(S.view==='feed')renderFeed();else if(S.view==='settings')renderSettings();else if(S.view==='profile'&&S.pv&&!S.pv.editing)renderProfile();else if(S.view==='people')renderPeople();
 }
 async function cloudInit(){
   if(!CC.on)return;
   try{
-    var mods=await Promise.all(['app','auth','firestore','storage'].map(function(n){return import(FBU+'firebase-'+n+'.js');}));
+    var mods=CC.demo?await demoMods():await Promise.all(['app','auth','firestore','storage'].map(function(n){return import(FBU+'firebase-'+n+'.js');}));
     var app=mods[0].initializeApp(FB_CONFIG);
     CC.m={Au:mods[1],F:mods[2],St:mods[3],auth:mods[1].getAuth(app),db:mods[2].getFirestore(app),st:mods[3].getStorage(app)};
   }catch(e){CC.on=false;toast('Sem conexão com a nuvem. Mostrando só os vídeos deste aparelho.');refreshViews();return;}
   var m=CC.m,F=m.F;
+  if(CC.demo){try{await demoSeed(F,m);}catch(e){}}
   m.Au.onAuthStateChanged(m.auth,onUser);
-  F.onSnapshot(F.query(F.collection(m.db,'posts'),F.orderBy('createdAt','desc'),F.limit(40)),function(sn){
+  CC.limit=CC.limit||40;
+  CC.watchPosts=function(){if(CC.unsubP){try{CC.unsubP();}catch(e){}}CC.unsubP=F.onSnapshot(F.query(F.collection(m.db,'posts'),F.orderBy('createdAt','desc'),F.limit(CC.limit)),function(sn){
     CC.posts=sn.docs.map(function(d){var x=d.data();x.id=d.id;x.cloud=true;x.likes=x.likes||[];x.events=x.events||[];x.comments=[];x.commentCount=x.commentCount||0;return x;});
     CC.loaded=true;ensureProfiles(CC.posts.map(function(p){return p.authorUid;}));refreshViews();
-  },function(){CC.loaded=true;toast('Não consegui ler os vídeos da nuvem.');refreshViews();});
+  },function(){CC.loaded=true;toast('Não consegui ler os vídeos da nuvem.');refreshViews();});};
+  CC.watchPosts();
   F.onSnapshot(F.doc(m.db,'config','billing'),function(s){CC.billing=s.exists()?s.data():null;refreshViews();},function(){});
   F.onSnapshot(F.collection(m.db,'ads'),function(sn){
     CC.ads=sn.docs.map(function(d){var x=d.data();x.id=d.id;return x;});refreshViews();
@@ -1047,7 +1468,7 @@ function onUser(u){
 }
 async function cloudLogin(){
   if(!CC.m){toast('A nuvem ainda está carregando. Tente de novo em instantes.');return;}
-  if(location.protocol==='file:'){toast('Para entrar com Google, abra o CifraCam pelo endereço publicado (https), não pelo arquivo baixado.');return;}
+  if(location.protocol==='file:'&&!CC.demo){toast('Para entrar com Google, abra o CifraCam pelo endereço publicado (https), não pelo arquivo baixado.');return;}
   var Au=CC.m.Au;
   try{await Au.signInWithPopup(CC.m.auth,new Au.GoogleAuthProvider());}
   catch(e){
@@ -1077,8 +1498,12 @@ async function publishCloud(){
   c.busy=true;showA('work','Enviando o vídeo para todos verem…',0.02);
   try{
     var url=await upFile(path,p.blob,type,function(x){if(cur===c)progA(x);});
-    await F.setDoc(F.doc(m.db,'posts',id),{title:p.title,instrument:p.instrument,author:myName(),authorUid:CC.user.uid,createdAt:Date.now(),duration:dur,events:p.events,key:p.key||null,videoUrl:url,videoPath:path,likes:[],commentCount:0});
-  }catch(e){if(cur===c){c.busy=false;showA('done','Não consegui enviar. Confira a internet e toque em Publicar de novo.');}return;}
+    await F.setDoc(F.doc(m.db,'posts',id),{title:p.title,instrument:p.instrument,author:myName(),authorUid:CC.user.uid,createdAt:Date.now(),duration:dur,events:p.events,key:p.key||null,desc:(p.desc||'').trim().slice(0,300),videoUrl:url,videoPath:path,likes:[],commentCount:0});
+  }catch(e){var ec=String((e&&e.code)||''),em='Não consegui enviar. Confira a internet e toque em Publicar de novo.';
+    if(/unauthorized|unauthenticated/.test(ec))em='O Firebase recusou o envio do vídeo. Confira as regras do Storage e se o seu acesso para postar está liberado.';
+    else if(/permission-denied/.test(ec))em='Sem permissão para publicar: o teste grátis pode ter acabado, a conta pode estar bloqueada ou as regras do Firestore não foram publicadas.';
+    else if(/quota/.test(ec))em='O limite gratuito do Firebase foi atingido. Tente mais tarde.';
+    if(cur===c){c.busy=false;showA('done',em);}return;}
   toast('Publicado para todos.');
   if(cur===c)go('feed');
 }
@@ -1171,7 +1596,9 @@ function adCard(a){
   return '<a class="post ad" href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer sponsored">'+img+
     '<div class="info"><div class="kicker">Patrocinado</div><div class="t">'+esc(a.company)+'</div><div class="by">'+esc(a.text)+'</div></div></a>';
 }
-function accountHTML(){
+function demoCard(){return '<section class="card"><h2 class="h2">Ver a rede social (demonstração)</h2><p class="muted">Mostra as telas de perfil, músicos, seguir e denúncias com <b>dados de exemplo</b>. Não conecta ao Firebase e nada fica salvo. Seus vídeos deste aparelho não são alterados.</p><button type="button" class="btn" data-act="demostart">Ligar modo demonstração</button></section>';}
+function accountHTML(){var __b=accountHTML0();return (!CC.on)?__b+demoCard():__b;}
+function accountHTML0(){
   if(!CC.on)return '<section class="card"><h2 class="h2">Neste aparelho</h2><p class="muted">Esta versão guarda os vídeos só neste celular. Para ter conta, feed compartilhado, curtidas e comentários de outras pessoas, use a versão online do CifraCam.</p></section>';
   if(!CC.user)return '<section class="card"><h2 class="h2">Conta</h2><p class="muted">Entre com seu Gmail para postar seus vídeos, curtir e comentar.</p><button type="button" class="btn primary" data-act="login">Entrar com Google</button></section>';
   var st=accessState(),stx=st.k==='trial'?'Teste grátis até '+fdate(st.until)+'.':st.k==='paid'?'Assinatura ativa até '+fdate(st.until)+'.':st.k==='expired'?'Seu teste grátis acabou. Assine para postar vídeos.':'';
@@ -1592,6 +2019,55 @@ async function toggleHide(p,btn){
   var m=CC.m,F=m.F,on=!p.hidden;
   try{await F.updateDoc(F.doc(m.db,'posts',p.id),{hidden:on});p.hidden=on;btn.textContent=on?'Mostrar este vídeo no feed':'Ocultar este vídeo do feed';toast(on?'Vídeo ocultado.':'Vídeo visível de novo.');}
   catch(e){toast('Não consegui mudar isso.');}
+}
+
+
+/* ---------- MODO DEMONSTRAÇÃO (dados de exemplo, sem Firebase) ---------- */
+var DEMO_SRC={"app": "export const initializeApp=()=>({});", "auth": "\nconst F=(globalThis.__FAKE=globalThis.__FAKE||{});\nF.user=null;F.cbs=[];\nexport const getAuth=()=>({});\nexport const onAuthStateChanged=(a,cb)=>{F.cbs.push(cb);setTimeout(()=>cb(F.user),20);return()=>{}};\nexport class GoogleAuthProvider{}\nconst fire=()=>F.cbs.forEach(cb=>cb(F.user));\nexport const signInWithPopup=async()=>{if(F.loginFail)throw {code:'auth/popup-closed-by-user'};F.user={uid:F.loginUid||'u1',displayName:F.loginName||'Ana',email:F.loginEmail||'ana@gmail.com',emailVerified:true,photoURL:''};fire();};\nexport const signInWithRedirect=signInWithPopup;\nexport const signOut=async()=>{F.user=null;fire();};", "firestore": "\nconst F=(globalThis.__FAKE=globalThis.__FAKE||{});\nconst store=(F.store=F.store||new Map());const ls=(F.ls=F.ls||[]);\nlet n=0;\nconst seg=p=>p.split('/');\nexport const getFirestore=()=>({});\nexport const collection=(db,...s)=>({kind:'c',path:s.join('/')});\nexport const doc=(db,...s)=>({kind:'d',path:s.join('/')});\nexport const getDoc=async(r)=>snapFor(r);\nexport const serverTimestamp=()=>Date.now();\nexport const where=(f,op,v)=>({w:[f,op,v]});\nexport const writeBatch=()=>{const ops=[];return{set:(r,d)=>ops.push(['s',r,d]),delete:(r)=>ops.push(['d',r]),commit:async()=>{ops.forEach(o=>o[0]==='s'?store.set(o[1].path,apply({},o[2])):store.delete(o[1].path));notify()}}};\nexport const orderBy=(f,d)=>({ob:f,dir:d||'asc'});\nexport const limit=n=>({lim:n});\nexport const query=(c,...cs)=>({kind:'q',path:c.path,cs});\nexport const arrayUnion=v=>({__op:'au',v});\nexport const arrayRemove=v=>({__op:'ar',v});\nexport const increment=v=>({__op:'inc',v});\nconst apply=(old,data)=>{const o=Object.assign({},old||{});for(const k in data){const v=data[k];if(v&&v.__op==='au')o[k]=(o[k]||[]).concat(v.v);else if(v&&v.__op==='ar')o[k]=(o[k]||[]).filter(x=>x!==v.v);else if(v&&v.__op==='inc')o[k]=(o[k]||0)+v.v;else o[k]=v}return o};\nconst docsIn=(path)=>{const d=seg(path).length;return [...store.entries()].filter(([p])=>p.startsWith(path+'/')&&seg(p).length===d+1).map(([p,v])=>({id:seg(p).pop(),data:()=>JSON.parse(JSON.stringify(v)),exists:()=>true}))};\nconst snapFor=(t)=>{\n  if(t.kind==='d'){const v=store.get(t.path);return {exists:()=>v!==undefined,data:()=>v?JSON.parse(JSON.stringify(v)):undefined,id:seg(t.path).pop()}}\n  let docs=docsIn(t.path);\n  if(t.kind==='q'){for(const c of t.cs){if(c.w)docs=docs.filter(d=>d.data()[c.w[0]]===c.w[2]);if(c.ob){docs.sort((a,b)=>{const x=a.data()[c.ob],y=b.data()[c.ob];return (x>y?1:x\u003cy?-1:0)*(c.dir==='desc'?-1:1)})}if(c.lim)docs=docs.slice(0,c.lim)}}\n  return {docs};\n};\nconst notify=()=>setTimeout(()=>ls.slice().forEach(l=>l.cb(snapFor(l.t))),5);\nexport const onSnapshot=(t,cb)=>{const l={t,cb};ls.push(l);setTimeout(()=>cb(snapFor(t)),5);return()=>{const i=ls.indexOf(l);if(i>=0)ls.splice(i,1)}};\nexport const setDoc=async(r,data,opts)=>{if(r.path.startsWith('reports/')&&store.has(r.path))throw {code:'permission-denied'};store.set(r.path,opts&&opts.merge?apply(store.get(r.path),data):apply({},data));notify()};\nexport const updateDoc=async(r,data)=>{if(!store.has(r.path))throw new Error('nf');store.set(r.path,apply(store.get(r.path),data));notify()};\nexport const deleteDoc=async(r)=>{store.delete(r.path);notify()};\nF.notify=notify;\nexport const addDoc=async(c,data)=>{const id='a'+(++n);store.set(c.path+'/'+id,apply({},data));notify();return{id}};", "storage": "\nconst F=(globalThis.__FAKE=globalThis.__FAKE||{});const urls=(F.urls=F.urls||{});\nexport const getStorage=()=>({});\nexport const ref=(s,p)=>({path:p});\nexport const uploadBytesResumable=(r,file,meta)=>{\n  urls[r.path]=URL.createObjectURL(file);F.lastUpload={path:r.path,type:meta.contentType,size:file.size};\n  return {snapshot:{ref:r},on:(ev,p,err,done)=>{setTimeout(()=>p({bytesTransferred:file.size/2,totalBytes:file.size}),10);setTimeout(()=>p({bytesTransferred:file.size,totalBytes:file.size}),30);setTimeout(done,50);}};\n};\nexport const getDownloadURL=async(r)=>urls[r.path];\nexport const deleteObject=async(r)=>{delete urls[r.path];};"};
+var DEMO_VIDEO='data:video/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAALyEU2bdLpNu4tTq4QVSalmU6yBoU27i1OrhBZUrmtTrIHYTbuMU6uEElTDZ1OsggEeTbuMU6uEHFO7a1OsggLc7AEAAAAAAABZAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAVSalmsirXsYMPQkBNgI1MYXZmNjAuMTYuMTAwV0GNTGF2ZjYwLjE2LjEwMESJiECfQAAAAAAAFlSua8GuAQAAAAAAADjXgQFzxYib+ZE8oiQqvJyBACK1nIN1bmSIgQCGhVZfVlA4g4EBI+ODhAvrwgDgibCBoLqBWpqBAhJUw2f8c3OgY8CAZ8iaRaOHRU5DT0RFUkSHjUxhdmY2MC4xNi4xMDBzc9ZjwItjxYib+ZE8oiQqvGfIoUWjh0VOQ09ERVJEh5RMYXZjNjAuMzEuMTAyIGxpYnZweGfIoUWjiERVUkFUSU9ORIeTMDA6MDA6MDIuMDAwMDAwMDAwAB9DtnVBN+eBAKPJgQAAgHAFAJ0BKqAAWgAARwiFhYiFhIgCAgJ08kDoLGqpNdxDqqTXcQ6qk13EOqpNdxDqqTXcQ6YA/v8VD30f93/qSoiMJpI7AKOYgQDIABECAAEQEAAYABhYL/QACICBAAAAo5iBAZAAEQIAARAQABgAGFgv9AAIgIEAAACjmIECWAARAgABEBAAGAAYWC/0AAiAgQAAAKOYgQMgABECAAEQEAAYABhYL/QACICBAAAAo5iBA+gAEQIAARAQABgAGFgv9AAIgIEAAACjmIEEsAARAgABEBAAGAAYWC/0AAiAgQAAAKOXgQV4APEBAAEQEBRgAGFgv9AAIgIEAACjmIEGQAARAgABEBAAGAAYWC/0AAiAgQAAAKOYgQcIABECAAEQEAAYABhYL/QACICBAAAAHFO7a5G7j7OBALeK94EB8YIBn/CBAw==';
+function demoMods(){
+  var F=(globalThis.__FAKE=globalThis.__FAKE||{});
+  F.loginUid='demo-me';F.loginName='Você (demonstração)';F.loginEmail='demo@cifracam.demo';
+  var names=['app','auth','firestore','storage'];
+  return Promise.all(names.map(function(n){return import(URL.createObjectURL(new Blob([DEMO_SRC[n]],{type:'text/javascript'})));}));
+}
+function demoSeed(F,m){
+  var db=m.db,now=Date.now(),H=3600000,D=24*H,S=function(p,d){return F.setDoc(F.doc.apply(null,[db].concat(p.split('/'))),d);};
+  var P=[
+    ['demo-1','Marina Duarte','Violão há 12 anos. Gosto de MPB e bossa nova.',['violao','canto'],'avancado'],
+    ['demo-2','Paulo Henrique','Toco no culto aos domingos. Aprendendo fingerstyle.',['violao'],'intermediario'],
+    ['demo-3','Letícia Souza','Comecei este ano! Tocando as primeiras músicas.',['violao','ukulele'],'iniciante'],
+    ['demo-4','Rafa Lima','Baixo e guitarra. Rock clássico e blues.',['guitarra','baixo'],'avancado']
+  ];
+  var ps=P.map(function(p,i){return S('profiles/'+p[0],{name:p[1],bio:p[2],instruments:p[3],level:p[4],photo:'',updatedAt:now-i*D});});
+  var fl=[['demo-1','demo-2'],['demo-1','demo-3'],['demo-1','demo-4'],['demo-2','demo-1'],['demo-4','demo-1']];
+  fl.forEach(function(x){var n=P.filter(function(p){return p[0]===x[1];})[0][1],g=P.filter(function(p){return p[0]===x[0];})[0][1];
+    ps.push(S('profiles/'+x[0]+'/followers/'+x[1],{name:n,t:now-D}));ps.push(S('profiles/'+x[1]+'/following/'+x[0],{name:g,t:now-D}));});
+  function ev(seq,step){return seq.map(function(l,i){return {t:i*step,label:l};});}
+  var posts=[
+    ['dp1','Trem-bala (exemplo)','violao','demo-1','Marina Duarte',ev([0,7,21,5,0,7,21,5],3),['demo-2','demo-3'],2*H],
+    ['dp2','Roda de domingo (exemplo)','violao','demo-2','Paulo Henrique',ev([7,2,16,0,7,2,16,0],3),['demo-1'],26*H],
+    ['dp3','Primeira música (exemplo)','ukulele','demo-3','Letícia Souza',ev([0,5,7,0,0,5,7,0],3),[],50*H],
+    ['dp4','Blues em Mi (exemplo)','guitarra','demo-4','Rafa Lima',ev([4,4,9,4,11,9,4,11],3),['demo-1','demo-2','demo-3'],74*H]
+  ];
+  posts.forEach(function(q){ps.push(S('posts/'+q[0],{title:q[1],instrument:q[2],author:q[4],authorUid:q[3],createdAt:now-q[7],duration:24,events:q[5],key:null,videoUrl:DEMO_VIDEO,videoPath:'demo/'+q[0],likes:q[6],commentCount:q[0]==='dp1'?2:0}));});
+  ps.push(S('posts/dp1/comments/c1',{author:'Paulo Henrique',authorUid:'demo-2',text:'Ficou ótimo! Qual capotraste você usa?',t:now-H}));
+  ps.push(S('posts/dp1/comments/c2',{author:'Letícia Souza',authorUid:'demo-3',text:'Adorei a cifra, vou tentar tocar.',t:now-H/2}));
+  ps.push(S('reports/demo-2_post_dp3',{type:'post',targetId:'dp3',targetUid:'demo-3',targetName:'Letícia Souza',title:'Primeira música (exemplo)',reason:'Spam ou propaganda',note:'Denúncia de exemplo para você ver o painel.',reporterUid:'demo-2',reporterName:'Paulo Henrique',status:'open',t:now-H}));
+  return Promise.all(ps);
+}
+function demoBar(){
+  if(document.getElementById('demobar'))return;
+  var d=document.createElement('div');d.id='demobar';d.setAttribute('role','status');
+  d.innerHTML='<b>MODO DEMONSTRAÇÃO</b> · dados de exemplo, não conectado ao Firebase. Nada daqui é real nem fica salvo. <button type="button" data-act="demoexit">Sair da demonstração</button>';
+  d.querySelector('button').addEventListener('click',function(){location.reload();});
+  var h=document.querySelector('header.bar');h.parentNode.insertBefore(d,h.nextSibling);
+}
+function startDemo(){
+  if(CC.on||CC.demo)return;
+  CC.demo=true;CC.on=true;FB_ADMIN='demo@cifracam.demo';demoBar();
+  toast('Modo demonstração ligado. Toque em Entrar para ver como administrador.');
+  cloudInit();
 }
 
 /* ---------- início ---------- */
