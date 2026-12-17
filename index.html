@@ -93,6 +93,14 @@ textarea.field{resize:vertical;min-height:5rem}
 .stage video{display:block;width:100%;max-height:62vh;background:#000}
 .over{position:absolute;left:.5rem;bottom:3rem;width:min(36%,9.5rem);padding:.3rem;border-radius:.6rem;background:rgba(255,255,255,.84);color:#111;pointer-events:none;display:flex;flex-direction:column;gap:.15rem}
 .over:empty{display:none}
+.stage .over{display:none}
+.strip{display:flex;gap:.4rem;overflow-x:auto;padding:.35rem .1rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip:empty{display:none}
+.sti{flex:0 0 auto;width:4.4rem;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.25rem .2rem;border-radius:.7rem;border:var(--bw) solid var(--line);background:var(--surface-2);color:var(--fg);cursor:pointer;opacity:.6;transform:scale(.94);transition:opacity .15s,transform .15s,border-color .15s}
+.sti b{font:800 .95rem/1.1 var(--font-display);color:var(--chord)}
+.sti .dg{width:2.9rem}
+.sti.on{opacity:1;transform:scale(1);border-color:var(--chord);background:var(--surface)}
 .ovn{font:800 clamp(1.1rem,6vw,1.5rem)/1.15 var(--font-display);text-align:center;border:2px solid #222;border-radius:.4rem;background:#fff;color:#111;padding:.05rem .3rem}
 .over .dg-l{stroke:#444}.over .dg-nut,.over .dg-t{fill:#111}.over .dg-o{stroke:#111}.over .dg-d{fill:#111}.over .dg-n{fill:#fff}
 .row.slim>.btn{min-height:2.6rem;padding:.3rem .5rem;font-size:.9rem;flex:1 1 4rem}
@@ -1109,6 +1117,7 @@ function openDetail(mode,p,url){
     '<div><h1 class="h1">'+esc(p.title)+'</h1><p class="sub">'+(p.cloud&&p.authorUid?'<button type="button" class="btn ghost" style="display:inline-flex;min-height:2.4rem;padding-inline:.2rem" data-act="pvfrom" data-id="'+esc(p.authorUid)+'">'+avatarHTML(p.authorUid,p.author,26)+'<span>'+esc(p.author)+'</span></button>':esc(p.author))+' · '+esc(INSTR[p.instrument]||'')+' · '+esc(new Date(p.createdAt).toLocaleDateString('pt-BR',{day:'numeric',month:'short'}))+'</p>'+(p.desc?'<p class="desc">'+esc(p.desc)+'</p>':'')+'</div>';
   main.innerHTML=head+
     '<div class="stage"><video id="vid"'+(src?' src="'+src+'" controls':' hidden')+' playsinline preload="auto"></video>'+(src||!hasYt(p)?'':'<div class="ytbox" id="ytbox"><div id="ytp"></div></div>')+(src||hasYt(p)?'':'<div class="novid"><span>O vídeo desta cifra está no aparelho de '+esc(p.author)+'.<br>Toque nos acordes da aba Cifra para ver cada trecho.</span></div>')+'<div id="over" class="over" aria-hidden="true"></div><div id="cap" class="cap" aria-hidden="true"></div></div>'+
+    '<div id="strip" class="strip" role="list" aria-label="Acordes da música"></div>'+
     ((src||hasYt(p))?'<div class="row slim"><button type="button" class="btn" data-act="seek" data-d="-5">−5 s</button><button type="button" class="btn" data-act="seek" data-d="5">+5 s</button><button type="button" class="btn" data-act="speed" id="speedBtn">Velocidade 1×</button></div>':'')+
     (draft?'<section id="analysis" class="card" aria-live="polite"></section>':'')+
     (draft?'':likeRowHTML(p))+ptabsHTML(p,draft)+
@@ -1271,11 +1280,24 @@ function renderChips(){
   var c=cur;if(!c)return;var ev=c.post.events,box=$('#chips');
   box.innerHTML=ev.length?ev.map(function(e,i){var n=dispName(e.label);
     return '<button type="button" class="chip" data-act="chip" data-i="'+i+'" aria-label="'+esc(n)+' em '+fmt(e.t)+'"><span>'+esc(n)+'</span><small>'+fmt(e.t)+'</small></button>';}).join(''):'<p class="muted">Nenhum acorde ainda.</p>';
+  var st=$('#strip');
+  if(st){
+    var og=(c.post.instrument==='violao'||c.post.instrument==='guitarra'),capo=c.capo||0;
+    st.innerHTML=ev.map(function(e,i){var dl=e.label>=0?dispLabel(e.label):e.label;
+      return '<button type="button" class="sti" role="listitem" data-act="chip" data-i="'+i+'" aria-label="'+esc(dispName(e.label))+' em '+fmt(e.t)+'"><b>'+esc(dispName(e.label))+'</b>'+((og&&dl>=0)?diagram(shiftLabel(dl,-capo)):'')+'</button>';}).join('');
+  }
   markChips();
 }
 function markChips(){
   var c=cur;if(!c)return;
   document.querySelectorAll('#chips .chip').forEach(function(b,i){b.classList.toggle('on',i===c.active);b.classList.toggle('sel',i===c.sel&&c.editing);});
+  var st=$('#strip');
+  if(st){
+    var its=st.children;
+    for(var k=0;k<its.length;k++)its[k].classList.toggle('on',k===c.active);
+    var a=its[c.active];
+    if(a&&c.stripIdx!==c.active){c.stripIdx=c.active;st.scrollTo({left:a.offsetLeft-st.clientWidth/2+a.clientWidth/2,behavior:'smooth'});}
+  }
 }
 
 /* ---------- editor de acordes ---------- */
