@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- CifraCam atualizacao 3 (v3): faixa de acordes fixa, Short maior, Abrir no YouTube, login com redirecionamento, versao em Ajustes -->
+<!-- CifraCam atualizacao 4 (v4): motor de acordes novo (picos do espectro, afinacao, modelos com harmonicos, baixo) -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -309,27 +309,51 @@ function makeFFT(n){
   };
 }
 
-/* Analisador de um quadro: devolve o cromagrama (12 notas) e o volume (rms). */
-function makeAnalyzer(sr){
-  var fft=makeFFT(FRAME), win=new Float64Array(FRAME), re=new Float64Array(FRAME), im=new Float64Array(FRAME), i;
-  for(i=0;i<FRAME;i++) win[i]=0.5-0.5*Math.cos(2*Math.PI*i/(FRAME-1));
-  var kLo=Math.ceil(80*FRAME/sr), kHi=Math.min(FRAME/2-1,Math.floor(2000*FRAME/sr));
-  var binPc=new Int8Array(kHi+1), binW=new Float64Array(kHi+1);
-  for(var k=0;k<=kHi;k++){
-    binPc[k]=-1;
-    if(k<kLo) continue;
-    var m=69+12*Math.log(k*sr/FRAME/440)/Math.LN2, rr=Math.round(m), d=Math.abs(m-rr);
-    if(d<0.35){binPc[k]=((rr%12)+12)%12;binW[k]=(1-0.6*(d/0.35))*Math.min(1,Math.pow(400/(k*sr/FRAME),2));}
+/* Parâmetros do motor (ajustáveis nos testes) */
+var P={peakRel:0.16,fmin:70,fmax:2000,hiRef:600,pw:0.65,hw:0.6,nh:6,third:1,fifth:1,b7:0.95,bassW:0.04,bassMax:260,lambda:0.4,minDur:0.6,smooth:0,prior:0.03,tune:1};
+
+/* Chroma a partir dos picos do espectro (frequência refinada), com correção de afinação. */
+function chromaFromPeaks(pk,tuning){
+  var c=new Float64Array(12);
+  for(var i=0;i<pk.length;i+=2){
+    var m=69+12*Math.log(pk[i]/440)/Math.LN2-tuning, lo=Math.floor(m), fr=m-lo, wl=0.5+0.5*Math.cos(Math.PI*fr), a=pk[i+1];
+    c[((lo%12)+12)%12]+=a*wl; c[(((lo+1)%12)+12)%12]+=a*(1-wl);
   }
+  return c;
+}
+function bassFromPeaks(pk,tuning){
+  var c=new Float64Array(12);
+  for(var i=0;i<pk.length;i+=2){
+    if(pk[i]>P.bassMax) continue;
+    var m=69+12*Math.log(pk[i]/440)/Math.LN2-tuning, lo=Math.floor(m), fr=m-lo, wl=0.5+0.5*Math.cos(Math.PI*fr), a=pk[i+1];
+    c[((lo%12)+12)%12]+=a*wl; c[(((lo+1)%12)+12)%12]+=a*(1-wl);
+  }
+  return c;
+}
+
+/* Analisador de um quadro: acha os picos do espectro e devolve cromagrama, picos e volume (rms). */
+function makeAnalyzer(sr){
+  var fft=makeFFT(FRAME), win=new Float64Array(FRAME), re=new Float64Array(FRAME), im=new Float64Array(FRAME), mag=new Float64Array(FRAME/2+1), i;
+  for(i=0;i<FRAME;i++) win[i]=0.5-0.5*Math.cos(2*Math.PI*i/(FRAME-1));
+  var binHz=sr/FRAME, kLo=Math.max(2,Math.ceil(P.fmin/binHz)), kHi=Math.min(FRAME/2-2,Math.floor(P.fmax/binHz));
   return function(frame){
-    var e=0,v,k2;
-    for(var n=0;n<FRAME;n++){v=frame[n]||0;e+=v*v;re[n]=v*win[n];im[n]=0;}
+    var e=0,v,k,n;
+    for(n=0;n<FRAME;n++){v=frame[n]||0;e+=v*v;re[n]=v*win[n];im[n]=0;}
     fft(re,im);
-    var chroma=new Float64Array(12);
-    for(k2=kLo;k2<=kHi;k2++){
-      if(binPc[k2]>=0) chroma[binPc[k2]]+=Math.sqrt(Math.sqrt(re[k2]*re[k2]+im[k2]*im[k2]))*binW[k2];
+    var mx=0;
+    for(k=kLo-1;k<=kHi+1;k++){mag[k]=Math.sqrt(re[k]*re[k]+im[k]*im[k]);if(mag[k]>mx&&k>=kLo&&k<=kHi)mx=mag[k];}
+    var thr=mx*P.peakRel, pk=[];
+    for(k=kLo;k<=kHi;k++){
+      var m1=mag[k];
+      if(m1>thr&&m1>mag[k-1]&&m1>=mag[k+1]){
+        var la=Math.log(mag[k-1]+1e-12), lb=Math.log(m1+1e-12), lc=Math.log(mag[k+1]+1e-12), den=la-2*lb+lc, d=den<0?0.5*(la-lc)/den:0;
+        if(d>0.5)d=0.5;if(d<-0.5)d=-0.5;
+        var f=(k+d)*binHz, w=Math.pow(m1,P.pw)*Math.min(1,Math.pow(P.hiRef/f,2));
+        pk.push(f,w);
+      }
     }
-    return {chroma:chroma,rms:Math.sqrt(e/FRAME)};
+    var ch=chromaFromPeaks(pk,0);
+    return {chroma:ch,peaks:pk,rms:Math.sqrt(e/FRAME)};
   };
 }
 var anCache={};
@@ -361,19 +385,44 @@ function frameFromTime(buf,sr){
   return getAn(sr/f)(x);
 }
 
-/* Compara o cromagrama com cada acorde (similaridade de cosseno com pesos). */
-function emissions(chroma,prior){
-  var n=0,i;
+/* Modelos de acorde: cada nota do acorde com seus harmônicos (2º, 3º, 4º...) projetados nas 12 notas. */
+var HOFF=[0,12,19,24,28,31,34], TPL=null, TPLN=null, tplKey='';
+function buildTemplates(){
+  var key=[P.hw,P.nh,P.third,P.fifth].join('|');
+  if(key===tplKey&&TPL) return;
+  tplKey=key;TPL=[];TPLN=[];
+  for(var ti=0;ti<TYPES.length;ti++){
+    var ty=TYPES[ti],base=new Float64Array(12);
+    for(var q=0;q<ty.iv.length;q++){
+      var amp=ty.w[q]*(ty.iv[q]===7?P.fifth:1)*((ty.iv[q]===3||ty.iv[q]===4)?P.third:1);
+      for(var h=0;h<P.nh&&h<HOFF.length;h++) base[(ty.iv[q]+HOFF[h])%12]+=amp*Math.pow(P.hw,h);
+    }
+    var n=0,i;for(i=0;i<12;i++)n+=base[i]*base[i];
+    var rot=[];
+    for(var r=0;r<12;r++){var v=new Float64Array(12);for(i=0;i<12;i++)v[i]=base[(i-r+12)%12];rot.push(v);}
+    TPL.push(rot);TPLN.push(Math.sqrt(n)||1);
+  }
+}
+
+/* Compara o cromagrama do quadro com cada acorde (similaridade de cosseno com os modelos acima)
+   e, se houver, dá um bônus quando a nota mais grave é a nota-raiz do acorde. */
+function emissions(fr,prior){
+  buildTemplates();
+  var chroma=fr.chroma,n=0,i;
   for(i=0;i<12;i++) n+=chroma[i]*chroma[i];
   n=Math.sqrt(n)||1;
+  var bn=0,bass=fr.bass;
+  if(bass&&P.bassW>0){for(i=0;i<12;i++)bn+=bass[i];}
   var out=new Float64Array(NLAB);
   for(var ti=0;ti<TYPES.length;ti++){
     var ty=TYPES[ti];
     if(ty.auto===false) continue; /* m7 se confunde com o acorde maior relativo: só pelo editor */
     for(var r=0;r<12;r++){
-      var s=0;
-      for(var q=0;q<ty.iv.length;q++) s+=chroma[(r+ty.iv[q])%12]*ty.w[q];
-      out[ti*12+r]=s/n/TN[ti]*ty.bias+(prior?prior[ti*12+r]:0);
+      var s=0,t=TPL[ti][r];
+      for(i=0;i<12;i++) s+=chroma[i]*t[i];
+      var v=s/n/TPLN[ti]*(ty.id==='7'?P.b7:ty.bias)+(prior?prior[ti*12+r]:0);
+      if(bn>0) v+=P.bassW*bass[r]/bn;
+      out[ti*12+r]=v;
     }
   }
   return out;
@@ -420,10 +469,10 @@ function keyPrior(key,amount){
 function smoothFrames(frames,r){
   if(!r) return frames;
   return frames.map(function(f,i){
-    var c=new Float64Array(12),n=0;
-    for(var j=Math.max(0,i-r);j<=Math.min(frames.length-1,i+r);j++){n++;for(var q=0;q<12;q++)c[q]+=frames[j].chroma[q];}
-    for(var q2=0;q2<12;q2++)c[q2]/=n;
-    return {t:f.t,chroma:c,rms:f.rms};
+    var c=new Float64Array(12),bs=f.bass?new Float64Array(12):null,n=0;
+    for(var j=Math.max(0,i-r);j<=Math.min(frames.length-1,i+r);j++){n++;for(var q=0;q<12;q++){c[q]+=frames[j].chroma[q];if(bs&&frames[j].bass)bs[q]+=frames[j].bass[q];}}
+    for(var q2=0;q2<12;q2++){c[q2]/=n;if(bs)bs[q2]/=n;}
+    return {t:f.t,chroma:c,bass:bs,rms:f.rms};
   });
 }
 
@@ -432,13 +481,13 @@ function decode(frames,opt){
   opt=opt||{};
   var F=frames.length;
   if(!F) return [];
-  var S=NLAB+1, lambda=opt.lambda!=null?opt.lambda:0.45, minDur=opt.minDur!=null?opt.minDur:0.9;
+  var S=NLAB+1, lambda=opt.lambda!=null?opt.lambda:P.lambda, minDur=opt.minDur!=null?opt.minDur:P.minDur;
   var rs=frames.map(function(f){return f.rms;}).sort(function(a,b){return a-b;});
   var p90=rs[Math.min(rs.length-1,Math.floor(rs.length*0.9))]||0;
   var thr=Math.max(p90*0.06,1e-4);
   var ptr=new Uint8Array(F*S), prev=new Float64Array(S), cur=new Float64Array(S), t, s;
   for(t=0;t<F;t++){
-    var fr=frames[t], silent=fr.rms<thr, e=silent?null:emissions(fr.chroma,opt.prior);
+    var fr=frames[t], silent=fr.rms<thr, e=silent?null:emissions(fr,opt.prior);
     var bi=0,bv=-Infinity;
     if(t>0){for(s=0;s<S;s++) if(prev[s]>bv){bv=prev[s];bi=s;}}
     for(s=0;s<S;s++){
@@ -489,6 +538,43 @@ function decode(frames,opt){
   return list.map(function(x){return {t:Math.round(x.t0*100)/100,label:x.label};});
 }
 
+/* Afinação do instrumento: desvio médio (em semitons) dos picos em relação à escala de lá=440 Hz. */
+function estimateTuning(frames){
+  var sx=0,sy=0,tot=0;
+  for(var i=0;i<frames.length;i++){
+    var pk=frames[i].peaks;if(!pk)continue;
+    for(var j=0;j<pk.length;j+=2){
+      var f=pk[j];if(f<90||f>900)continue;
+      var m=69+12*Math.log(f/440)/Math.LN2, dev=m-Math.round(m), a=pk[j+1]; /* a já tem a raiz da amplitude */
+      sx+=a*Math.cos(2*Math.PI*dev);sy+=a*Math.sin(2*Math.PI*dev);tot+=a;
+    }
+  }
+  if(tot<=0) return 0;
+  var R=Math.sqrt(sx*sx+sy*sy)/tot;
+  if(R<0.08) return 0;
+  var t=Math.atan2(sy,sx)/(2*Math.PI);
+  return Math.max(-0.45,Math.min(0.45,t));
+}
+function retune(frames,tuning){
+  return frames.map(function(f){
+    if(!f.peaks) return f;
+    return {t:f.t,chroma:chromaFromPeaks(f.peaks,tuning),bass:P.bassW>0?bassFromPeaks(f.peaks,tuning):null,rms:f.rms,peaks:f.peaks};
+  });
+}
+
+/* Caminho completo: afinação, suavização, tom da música, decodificação final. */
+function pipeline(frames,opt){
+  opt=opt||{};
+  var hop=opt.hop||0.2, dur=opt.duration;
+  var tuning=P.tune?estimateTuning(frames):0;
+  var fr=retune(frames,tuning), sm=smoothFrames(fr,P.smooth);
+  var ev0=decode(sm,{hop:hop,duration:dur,lambda:opt.lambda}), d0=dur!=null?dur:(sm.length?sm[sm.length-1].t+hop:0);
+  var key=ev0.length?estimateKey(sm,ev0,d0):{score:0,tonic:0,minor:false};
+  var prior=(opt.useKey===false||!ev0.length)?null:keyPrior(key,P.prior);
+  return {events:decode(sm,{hop:hop,duration:dur,lambda:opt.lambda,prior:prior}),key:key,tuning:tuning};
+}
+function decodeFrames(frames,opt){return pipeline(frames,opt).events;}
+
 function analyzeSamples(mono,sr,opt){
   opt=opt||{};
   var hop=opt.hop||0.2, hopN=Math.round(hop*sr), an=getAn(sr);
@@ -498,13 +584,13 @@ function analyzeSamples(mono,sr,opt){
       var stop=Math.min(n,i+25);
       for(;i<stop;i++){
         var r=an(mono.subarray(i*hopN,i*hopN+FRAME));
-        frames.push({t:(i*hopN+FRAME/2)/sr,chroma:r.chroma,rms:r.rms});
+        frames.push({t:(i*hopN+FRAME/2)/sr,chroma:r.chroma,peaks:r.peaks,rms:r.rms});
       }
       if(opt.onProgress) opt.onProgress(n?i/n:1);
       if(i<n) setTimeout(step,0);
       else{
-        var dur0=mono.length/sr, sm=smoothFrames(frames,1), ev0=decode(sm,{hop:hop,duration:dur0,lambda:opt.lambda}), key=estimateKey(sm,ev0,dur0), prior=(opt.useKey===false)?null:keyPrior(key,0.07);
-        resolve({frames:frames,key:key,events:decode(sm,{hop:hop,duration:dur0,lambda:opt.lambda,prior:prior})});
+        var res=pipeline(frames,{hop:hop,duration:mono.length/sr,lambda:opt.lambda,useKey:opt.useKey});
+        resolve({frames:frames,key:res.key,events:res.events,tuning:res.tuning});
       }
     }
     step();
@@ -513,7 +599,7 @@ function analyzeSamples(mono,sr,opt){
 
 root.CifraEngine={
   TYPES:TYPES,FRAME:FRAME,noteName:noteName,chordName:chordName,chordNotes:chordNotes,fingering:fingering,
-  monoDecimated:monoDecimated,analyzeSamples:analyzeSamples,decodeFrames:decode,estimateKey:estimateKey,frameFromTime:frameFromTime
+  monoDecimated:monoDecimated,analyzeSamples:analyzeSamples,decodeFrames:decodeFrames,P:P,estimateKey:estimateKey,frameFromTime:frameFromTime
 };
 })(typeof window!=='undefined'?window:globalThis);
 //#ENGINE-END
@@ -560,6 +646,7 @@ var cur=null, vid=null;
 function localBlobFor(p){return p.blob||((p.cloud&&CC.user&&p.authorUid===CC.user.uid&&S.localVid&&S.localVid[p.id])||null);}
 function ytIdOf(u){u=String(u||'').trim();if(/^[A-Za-z0-9_-]{11}$/.test(u))return u;var m=u.match(/^https?:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{11})(?:[?&#\/]|$)/i);return m?m[1]:'';}
 function hasYt(p){return !!(p.ytId&&/^[A-Za-z0-9_-]{11}$/.test(p.ytId));}
+function isShort(p){return !!(p.short||/\/shorts\//i.test(p.yt||''));}
 function hasVid(p){return !!(p.videoUrl||localBlobFor(p));}
 function urlFor(p){if(p.videoUrl)return p.videoUrl;var b=localBlobFor(p);if(!b)return '';if(!S.urls[p.id])S.urls[p.id]=URL.createObjectURL(b);return S.urls[p.id];}
 var toastT=0;
@@ -1098,7 +1185,7 @@ function startDraft(file){
 function renderSettings(){renderSettingsBase();var h=main.innerHTML,i=h.indexOf('</h1>')+5;main.innerHTML=h.slice(0,i)+accountHTML()+h.slice(i)+adminHTML();}
 function renderSettingsBase(){
   var total=S.posts.reduce(function(a,p){return a+(p.blob?p.blob.size:0);},0);
-  main.innerHTML='<h1 class="h1">Ajustes</h1>'+'<p class="muted">CifraCam versão 3 · 18/12/2026</p>'+
+  main.innerHTML='<h1 class="h1">Ajustes</h1>'+'<p class="muted">CifraCam versão 4 · 19/12/2026</p>'+
   '<section class="card"><label class="lbl" for="sName">Seu nome nos vídeos e comentários</label><input id="sName" class="field" maxlength="40" value="'+esc(prefs.name)+'" autocomplete="nickname"></section>'+
   '<section class="card"><h2 class="h2">Tamanho do texto</h2><div class="row"><button type="button" class="btn" data-act="font-" aria-label="Diminuir o texto">A−</button><div class="h2" aria-live="polite" style="flex:1 1 4rem;text-align:center">'+Math.round(prefs.scale*100)+'%</div><button type="button" class="btn" data-act="font+" aria-label="Aumentar o texto">A+</button></div></section>'+
   '<section class="card"><h2 class="h2">Contraste</h2><button type="button" class="btn sw" role="switch" aria-checked="'+prefs.contrast+'" data-act="contrast">'+(prefs.contrast?'Alto contraste ligado':'Alto contraste desligado')+'</button></section>'+
@@ -1121,7 +1208,7 @@ function openDetail(mode,p,url){
     '<button type="button" class="btn ghost" data-act="back">← Voltar</button>'+
     '<div><h1 class="h1">'+esc(p.title)+'</h1><p class="sub">'+(p.cloud&&p.authorUid?'<button type="button" class="btn ghost" style="display:inline-flex;min-height:2.4rem;padding-inline:.2rem" data-act="pvfrom" data-id="'+esc(p.authorUid)+'">'+avatarHTML(p.authorUid,p.author,26)+'<span>'+esc(p.author)+'</span></button>':esc(p.author))+' · '+esc(INSTR[p.instrument]||'')+' · '+esc(new Date(p.createdAt).toLocaleDateString('pt-BR',{day:'numeric',month:'short'}))+'</p>'+(p.desc?'<p class="desc">'+esc(p.desc)+'</p>':'')+'</div>';
   main.innerHTML=head+
-    '<div class="stage"><video id="vid"'+(src?' src="'+src+'" controls':' hidden')+' playsinline preload="auto"></video>'+(src||!hasYt(p)?'':'<div class="ytbox'+(/shorts\//.test(p.yt||'')?' short':'')+'" id="ytbox"><div id="ytp"></div></div>')+(src||hasYt(p)?'':'<div class="novid"><span>O vídeo desta cifra está no aparelho de '+esc(p.author)+'.<br>Toque nos acordes da aba Cifra para ver cada trecho.</span></div>')+'<div id="over" class="over" aria-hidden="true"></div><div id="cap" class="cap" aria-hidden="true"></div></div>'+
+    '<div class="stage"><video id="vid"'+(src?' src="'+src+'" controls':' hidden')+' playsinline preload="auto"></video>'+(src||!hasYt(p)?'':'<div class="ytbox'+(isShort(p)?' short':'')+'" id="ytbox"><div id="ytp"></div></div>')+(src||hasYt(p)?'':'<div class="novid"><span>O vídeo desta cifra está no aparelho de '+esc(p.author)+'.<br>Toque nos acordes da aba Cifra para ver cada trecho.</span></div>')+'<div id="over" class="over" aria-hidden="true"></div><div id="cap" class="cap" aria-hidden="true"></div></div>'+
     '<div id="strip" class="strip" role="list" aria-label="Acordes da música"></div>'+
     ((src||hasYt(p))?'<div class="row slim"><button type="button" class="btn" data-act="seek" data-d="-5">−5 s</button><button type="button" class="btn" data-act="seek" data-d="5">+5 s</button><button type="button" class="btn" data-act="speed" id="speedBtn">Velocidade 1×</button>'+((!src&&hasYt(p)&&p.ytId)?'<a class="btn" href="https://www.youtube.com/watch?v='+esc(p.ytId)+'" target="_blank" rel="noopener">Abrir no YouTube</a>':'')+'</div>':'')+
     (draft?'<section id="analysis" class="card" aria-live="polite"></section>':'')+
@@ -1176,6 +1263,7 @@ function socialHTML(p){
     '<button type="button" class="btn primary big" data-act="comment" id="sendC"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14"/><path d="M21 3 14.500 21l-4.500-7-7-4.500z"/></svg>Enviar comentário</button></section></div>'+
     (hasMore(p)?'<div class="panel" data-p="mais" hidden>'+PCLOSE+'<section class="card"><h2 class="h2">Mais opções</h2>'+
     (canManage(p)?'<button type="button" class="btn danger" data-act="del">Apagar este vídeo</button>':'')+(p.cloud&&CC.admin&&!isMine(p)?'<button type="button" class="btn danger" data-act="blockauthor" data-id="'+esc(p.authorUid)+'">Bloquear '+esc(p.author)+'</button>':'')+
+    (p.cloud&&CC.admin&&hasYt(p)?'<button type="button" class="btn" data-act="toggleshort">'+(isShort(p)?'Vídeo vertical (Short): ligado. Toque para desligar':'Vídeo vertical (Short): desligado. Toque para ligar')+'</button>':'')+
     (p.cloud&&CC.admin?'<button type="button" class="btn" data-act="hidepost">'+(p.hidden?'Mostrar este vídeo no feed':'Ocultar este vídeo do feed')+'</button>':'')+
     (p.cloud&&!isMine(p)?'<button type="button" class="btn" data-act="repopen" data-kind="post">Denunciar este vídeo</button><div id="repbox"></div>':'')+'</section></div>':'');
 }
@@ -1379,7 +1467,7 @@ function startLive(){
     if(cur!==c||vid.paused)return;
     c.an.getFloatTimeDomainData(c.buf);
     var r=E.frameFromTime(c.buf,c.ctx.sampleRate);
-    c.frames.push({t:Math.max(0,vid.currentTime-(c.an.fftSize/c.ctx.sampleRate)/2),chroma:r.chroma,rms:r.rms});
+    c.frames.push({t:Math.max(0,vid.currentTime-(c.an.fftSize/c.ctx.sampleRate)/2),chroma:r.chroma,peaks:r.peaks,rms:r.rms});
     if(vid.duration)progA(vid.currentTime/vid.duration);
     c.liveN=(c.liveN||0)+1;
     if(c.liveN%4===0&&c.frames.length>3){
@@ -1546,6 +1634,7 @@ main.addEventListener('click',function(e){
     case 'repcancel':S.repOpen=false;S.rep=null;{var rb=$('#repbox');if(rb)rb.innerHTML='';var rf=$('#repform');if(rf)rf.remove();}break;
     case 'repsend':sendReport();break;
     case 'hidepost':if(c&&c.post&&c.post.cloud)toggleHide(c.post,el);break;
+    case 'toggleshort':if(c&&c.post&&c.post.cloud)toggleShort(c.post,el);break;
     case 'repview':case 'rephide':case 'repdismiss':repDo(a,el.dataset.id);break;
     case 'repdel':case 'repblock':twice(a+el.dataset.id,el,'Toque de novo para confirmar',function(){repDo(a,el.dataset.id);});break;
     case 'login':cloudLogin();break;
@@ -1762,7 +1851,7 @@ async function publishCloud(){
   c.busy=true;showA('work',NO_STORAGE?'Publicando a cifra para todos verem…':'Enviando o vídeo para todos verem…',0.02);
   try{
     var url=(NO_STORAGE||!p.blob)?'':await upFile(path,p.blob,type,function(x){if(cur===c)progA(x);});
-    await F.setDoc(F.doc(m.db,'posts',id),{title:p.title,instrument:p.instrument,author:myName(),authorUid:CC.user.uid,createdAt:Date.now(),duration:dur,events:p.events,caps:(p.caps||[]),key:p.key||null,desc:(p.desc||'').trim().slice(0,300),videoUrl:url,videoPath:(NO_STORAGE||!p.blob)?'':path,hasVideo:!NO_STORAGE&&!!p.blob,ytId:ytId,likes:[],commentCount:0});
+    await F.setDoc(F.doc(m.db,'posts',id),{title:p.title,instrument:p.instrument,author:myName(),authorUid:CC.user.uid,createdAt:Date.now(),duration:dur,events:p.events,caps:(p.caps||[]),key:p.key||null,desc:(p.desc||'').trim().slice(0,300),videoUrl:url,videoPath:(NO_STORAGE||!p.blob)?'':path,hasVideo:!NO_STORAGE&&!!p.blob,ytId:ytId,short:(/\/shorts\//i.test(ytRaw)||!!p.short),likes:[],commentCount:0});
     if(NO_STORAGE&&p.blob){S.localVid[id]=p.blob;if(S.idb){var okb=await DB.put('blobs',{id:id,blob:p.blob});if(!okb)toast('Publicado, mas não consegui guardar o vídeo neste aparelho.');}}
   }catch(e){var ec=String((e&&e.code)||''),em='Não consegui enviar. Confira a internet e toque em Publicar de novo.';
     if(/unauthorized|unauthenticated/.test(ec))em='O Firebase recusou o envio do vídeo. Confira as regras do Storage e se o seu acesso para postar está liberado.';
@@ -2287,6 +2376,11 @@ async function repDo(act,id){
       await repCloseAll(r,'post_deleted');toast('Vídeo apagado.');return;
     }
   }catch(e){toast('Não consegui concluir. Tente de novo.');}
+}
+async function toggleShort(p,btn){
+  var m=CC.m,F=m.F,on=!isShort(p);
+  try{await F.updateDoc(F.doc(m.db,'posts',p.id),{short:on});p.short=on;var bx=document.getElementById('ytbox');if(bx)bx.classList.toggle('short',on);btn.textContent=on?'Vídeo vertical (Short): ligado. Toque para desligar':'Vídeo vertical (Short): desligado. Toque para ligar';toast(on?'Player vertical ligado.':'Player vertical desligado.');}
+  catch(e){toast('Não consegui mudar isso.');}
 }
 async function toggleHide(p,btn){
   var m=CC.m,F=m.F,on=!p.hidden;
